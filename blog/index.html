@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es" data-lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog · Aneker</title>
+<meta name="description" content="Lo que aprendemos en los proyectos, contado para quien tiene que decidir.">
+<link rel="canonical" href="https://aneker.es/blog/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='44' fill='%23E0563B' transform='translate(64 0) scale(-1 1)'%3Ek%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var root = document.documentElement, lang = null, theme = null;
+    try { lang = localStorage.getItem('ak-lang'); theme = localStorage.getItem('ak-theme'); } catch (e) {}
+    if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+    if (lang !== 'es' && lang !== 'en') lang = (navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+  })();
+</script>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/article.css">
+</head>
+<body>
+<a class="skip" href="#contenido"><span data-l="es">Saltar al contenido</span><span data-l="en">Skip to content</span></a>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Aneker">ane<span class="k">k</span>er</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span data-when="closed"><span data-l="es">Menú</span><span data-l="en">Menu</span></span><span data-when="open" hidden><span data-l="es">Cerrar</span><span data-l="en">Close</span></span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Principal" data-label-es="Principal" data-label-en="Main">
+        <a href="/#servicios"><span data-l="es">Servicios</span><span data-l="en">Services</span></a>
+        <a href="/#metodo"><span data-l="es">Cómo trabajamos</span><span data-l="en">How we work</span></a>
+        <a href="/#planes"><span data-l="es">Planes</span><span data-l="en">Plans</span></a>
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/#herramientas"><span data-l="es">Herramientas</span><span data-l="en">Tools</span></a>
+      </nav>
+      <div class="end">
+        <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+        <button type="button" class="theme" id="themeBtn" aria-label="Cambiar a modo oscuro"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+        <a class="btn" href="/#contacto"><span data-l="es">Hablemos</span><span data-l="en">Let’s talk</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="blog-top"><div class="wrap">
+    <h1>Blog</h1>
+    <p data-l="es">Lo que aprendemos en los proyectos, contado para quien tiene que decidir.</p>
+    <p data-l="en">What we learn on projects, written for the people who have to decide.</p>
+    <p class="lang-note" data-l="en">The articles are written in Spanish.</p>
+  </div></div>
+
+  <div class="wrap articles">
+    <a href="/blog/ia-no-arregla-un-proceso-desordenado/" class="article-item">
+      <div class="article-thumb">
+        <img src="/img/cuaderno/ia-datos-basura.webp" alt="" width="800" height="450" loading="lazy">
+      </div>
+      <h2 lang="es">La inteligencia artificial no arregla un proceso desordenado</h2>
+      <p class="article-dek" lang="es">Antes de automatizar conviene mirar el proceso desde el otro lado. Qué revisar primero y por qué.</p>
+      <div class="article-meta">
+        <span><span data-l="es">Inteligencia artificial</span><span data-l="en">Artificial intelligence</span></span>
+        <span aria-hidden="true">·</span>
+        <span>20 oct 2026</span>
+        <span aria-hidden="true">·</span>
+        <span>7 min</span>
+      </div>
+    </a>
+
+    <a href="/blog/agentes-que-leen-facturas/" class="article-item">
+      <div class="article-thumb">
+        <img src="/img/cuaderno/fotos/facturas-thumb.webp" alt="" width="800" height="450" loading="lazy">
+      </div>
+      <h2 lang="es">Agentes que leen facturas: qué funciona y qué no</h2>
+      <p class="article-dek" lang="es">Lo que de verdad se puede esperar de la IA en cuentas a pagar, sin humo.</p>
+      <div class="article-meta">
+        <span><span data-l="es">Inteligencia artificial</span><span data-l="en">Artificial intelligence</span></span>
+        <span aria-hidden="true">·</span>
+        <span>20 oct 2026</span>
+        <span aria-hidden="true">·</span>
+        <span>5 min</span>
+      </div>
+    </a>
+
+    <a href="/blog/como-estimar-un-proyecto/" class="article-item">
+      <div class="article-thumb">
+        <img src="/img/cuaderno/fotos/estimar-thumb.webp" alt="" width="800" height="450" loading="lazy">
+      </div>
+      <h2 lang="es">Cómo estimar un proyecto sin que se te vaya de las manos</h2>
+      <p class="article-dek" lang="es">Por qué casi todos los proyectos cuestan más de lo previsto y qué se puede hacer para que no pase.</p>
+      <div class="article-meta">
+        <span><span data-l="es">Consultoría</span><span data-l="en">Consulting</span></span>
+        <span aria-hidden="true">·</span>
+        <span>20 oct 2026</span>
+        <span aria-hidden="true">·</span>
+        <span>8 min</span>
+      </div>
+    </a>
+
+    <a href="/blog/cinco-senales-archivo-necesita-revision/" class="article-item">
+      <div class="article-thumb">
+        <img src="/img/cuaderno/fotos/archivo-thumb.webp" alt="" width="800" height="450" loading="lazy">
+      </div>
+      <h2 lang="es">Cinco señales de que tu archivo necesita una revisión</h2>
+      <p class="article-dek" lang="es">Cómo saber si el archivo de tu empresa trabaja para ti o en tu contra.</p>
+      <div class="article-meta">
+        <span><span data-l="es">Gestión documental</span><span data-l="en">Document management</span></span>
+        <span aria-hidden="true">·</span>
+        <span>20 oct 2026</span>
+        <span aria-hidden="true">·</span>
+        <span>6 min</span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div class="about"><a class="logo" href="/" aria-label="Aneker">ane<span class="k">k</span>er</a>
+      <p data-l="es">Consultoría de procesos, gestión documental e IA aplicada. Otra mirada. Mejores resultados.</p><p data-l="en">Process consulting, document management and applied AI. A different view. Better results.</p>
+      <form class="news" id="news" novalidate><label for="n-email"><span data-l="es">Recibe los artículos del Blog</span><span data-l="en">Get the Blog articles</span></label><div><input id="n-email" type="email" autocomplete="email" placeholder="Tu correo de trabajo" aria-describedby="e-news"><button class="btn" type="submit"><span data-l="es">Suscribirme</span><span data-l="en">Subscribe</span></button></div><p class="note"><span data-l="es">Te enviaremos una confirmación. Consulta la <a href="/privacidad.html">política de privacidad</a>.</span><span data-l="en">We will send you a confirmation. See the <a href="/privacidad.html">privacy policy</a>.</span></p><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" id="e-news" role="status"></p><p class="done" id="ok-news" role="status"></p></form></div>
+    <div><h2 lang="es">Aneker</h2><ul><li><a href="/#metodo"><span data-l="es">Cómo trabajamos</span><span data-l="en">How we work</span></a></li><li><a href="/#planes"><span data-l="es">Planes</span><span data-l="en">Plans</span></a></li><li><a href="/blog/">Blog</a></li><li><a href="/#herramientas"><span data-l="es">Herramientas</span><span data-l="en">Tools</span></a></li></ul></div>
+    <div><h2 lang="es"><span data-l="es">Servicios</span><span data-l="en">Services</span></h2><ul><li><a href="/#servicios"><span data-l="es">Procesos</span><span data-l="en">Processes</span></a></li><li><a href="/#servicios"><span data-l="es">Gestión documental</span><span data-l="en">Document management</span></a></li><li><a href="/#servicios"><span data-l="es">IA aplicada</span><span data-l="en">Applied AI</span></a></li><li><a href="/#servicios"><span data-l="es">Todos</span><span data-l="en">All</span></a></li></ul></div>
+    <div><h2 lang="es"><span data-l="es">Contacto</span><span data-l="en">Contact</span></h2><ul><li><a href="mailto:hola@aneker.es">hola@aneker.es</a></li><li><a href="https://www.linkedin.com/company/aneker" target="_blank" rel="noopener">LinkedIn<span class="sr"><span data-l="es"> (se abre en una pestaña nueva)</span><span data-l="en"> (opens in a new tab)</span></span></a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© <span id="year">2026</span> Aneker. <span data-l="es">Todos los derechos reservados.</span><span data-l="en">All rights reserved.</span></span><nav aria-label="Legal"><a href="/privacidad.html"><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></a><a href="/aviso-legal.html"><span data-l="es">Aviso legal</span><span data-l="en">Legal notice</span></a></nav></div>
+</footer>
+
+<script src="/js/site.js"></script>
+</body>
+</html>

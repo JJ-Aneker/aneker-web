@@ -1,5 +1,5 @@
 -- ============================================================================
--- Aneker · Suscripciones al Cuaderno (formulario del pie de aneker.es)
+-- Aneker · Suscripciones al Blog (formulario del pie de aneker.es)
 -- Mismo proyecto Supabase que TheJTool y Nagare. Ejecutar una vez en SQL Editor.
 --
 -- Solo escribe el backend (POST /api/suscripcion) con la clave de servicio. RLS activo y

@@ -2,15 +2,13 @@
 var CONFIG = {
   email: 'hola@aneker.es',
   calendar: '', // Enlace de Calendly. Vacío = el enlace no se muestra.
-  formEndpoint: '/api/contact',
-  newsEndpoint: '/api/suscripcion'
+  formEndpoint: '/api/contact'
 };
 /* ================================================ */
 
 (function () {
   var root = document.documentElement;
-  function $(s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); }
-  function id(x) { return document.getElementById(x); }
+  var $ = AK.$, id = AK.id, lang = AK.lang, validEmail = AK.validEmail, setErr = AK.setErr; // de site.js
 
   var T = {
     es: {
@@ -27,13 +25,7 @@ var CONFIG = {
       fail: 'No se ha podido enviar el mensaje. Tu texto sigue en el formulario.',
       failMail: 'Enviarlo por email',
       chars: ' caracteres restantes',
-      subject: 'Contacto desde aneker.es',
-      newsPh: 'Tu correo de trabajo',
-      newsOk: 'Solicitud registrada. Te hemos enviado una confirmación por correo.',
-      newsOkNoMail: 'Solicitud registrada. No hemos podido enviarte la confirmación, pero ya consta.',
-      newsFail: 'No se ha podido registrar la solicitud. Inténtalo de nuevo o escríbenos a hola@aneker.es.',
-      toDark: 'Cambiar a modo oscuro',
-      toLight: 'Cambiar a modo claro'
+      subject: 'Contacto desde aneker.es'
     },
     en: {
       title: 'Aneker · Process, document management and AI consulting',
@@ -49,27 +41,16 @@ var CONFIG = {
       fail: 'Your message could not be sent. Your text is still in the form.',
       failMail: 'Send it by email',
       chars: ' characters left',
-      subject: 'Contact from aneker.es',
-      newsPh: 'Your work email',
-      newsOk: 'Request registered. We have sent you a confirmation by email.',
-      newsOkNoMail: 'Request registered. We could not send the confirmation, but you are on the list.',
-      newsFail: 'Your request could not be registered. Try again or write to hola@aneker.es.',
-      toDark: 'Switch to dark mode',
-      toLight: 'Switch to light mode'
+      subject: 'Contact from aneker.es'
     }
   };
-  function lang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'es'; }
-  function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 
-  /* ---------- Idioma ---------- */
-  var select = id('f-topic'), news = id('news'), newsMail = id('n-email');
-  function setLang(l) {
-    root.setAttribute('data-lang', l);
-    root.setAttribute('lang', l);
+  /* ---------- Textos que no son HTML: título, descripción y temas del formulario ---------- */
+  var select = id('f-topic');
+  function syncLang() {
+    var l = lang();
     document.title = T[l].title;
     document.querySelector('meta[name="description"]').setAttribute('content', T[l].desc);
-    $('[data-set-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === l ? 'true' : 'false'); });
-    $('[data-label-' + l + ']').forEach(function (e) { e.setAttribute('aria-label', e.getAttribute('data-label-' + l)); });
     // El tema elegido se conserva: cada idioma tiene las opciones en el mismo orden
     var all = Array.prototype.slice.call(select.options);
     var mine = all.filter(function (o) { return o.getAttribute('data-l') === l; });
@@ -77,34 +58,7 @@ var CONFIG = {
     var pos = cur ? all.filter(function (o) { return o.getAttribute('data-l') === cur.getAttribute('data-l'); }).indexOf(cur) : 0;
     all.forEach(function (o) { o.disabled = mine.indexOf(o) === -1; });
     mine[Math.max(0, pos)].selected = true;
-    newsMail.placeholder = T[l].newsPh;
-    labelTheme();
-    try { localStorage.setItem('ak-lang', l); } catch (e) {}
   }
-  $('[data-set-lang]').forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); }); });
-
-  /* ---------- Menú móvil ---------- */
-  var bar = id('bar'), menuBtn = id('menuBtn');
-  function setMenu(open) {
-    bar.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    $('[data-when]', menuBtn).forEach(function (s) { s.hidden = (s.getAttribute('data-when') === 'open') !== open; });
-  }
-  menuBtn.addEventListener('click', function () { setMenu(!bar.classList.contains('open')); });
-  id('menu').addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
-  document.addEventListener('click', function (e) { if (bar.classList.contains('open') && !bar.contains(e.target)) setMenu(false); });
-
-  /* ---------- Tema (se comparte con el Cuaderno y las páginas legales) ---------- */
-  var themeBtn = id('themeBtn');
-  function dark() { return root.getAttribute('data-theme') === 'dark'; }
-  function labelTheme() { id('themeBtn').setAttribute('aria-label', dark() ? T[lang()].toLight : T[lang()].toDark); }
-  themeBtn.addEventListener('click', function () {
-    var next = dark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    labelTheme();
-    try { localStorage.setItem('ak-theme', next); } catch (e) {}
-  });
 
   /* ---------- Preguntas: solo una abierta ---------- */
   var qs = $('.faq h3 button');
@@ -149,10 +103,6 @@ var CONFIG = {
     status.className = 'status' + (kind ? ' is-' + kind : '');
     status.textContent = text || '';
     if (extra) { status.appendChild(document.createTextNode(' ')); status.appendChild(extra); }
-  }
-  function setErr(input, msg) {
-    id(input.getAttribute('aria-describedby').split(' ')[0]).textContent = msg || '';
-    if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
   }
   function validate(t) {
     var errs = [], email = F.email.value.trim();
@@ -213,7 +163,7 @@ var CONFIG = {
         });
       }).then(function () {
         form.reset();
-        setLang(lang());
+        syncLang();
         counter.hidden = true;
         setStatus('ok', t.ok);
         formLoadTime = Date.now();
@@ -223,33 +173,6 @@ var CONFIG = {
     }, Math.max(0, 3200 - (Date.now() - formLoadTime)));
   });
 
-  /* ---------- Suscripción al Cuaderno: se registra y se confirma por correo ---------- */
-  var newsTime = Date.now(), newsBtn = news.querySelector('button'), newsDone = id('ok-news');
-  news.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var t = T[lang()], v = newsMail.value.trim(), ok = validEmail(v);
-    newsDone.textContent = '';
-    setErr(newsMail, ok ? '' : (v ? t.errEmail : t.errEmailEmpty));
-    if (!ok) { newsMail.focus(); return; }
-    newsBtn.disabled = true;
-    newsDone.textContent = t.sending;
-    setTimeout(function () {
-      fetch(CONFIG.newsEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ email: v, lang: lang(), _gotcha: news.elements._gotcha.value, _timestamp: newsTime })
-      }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok || !d.ok) throw new Error('HTTP ' + r.status); return d; });
-      }).then(function (d) {
-        newsMail.value = '';
-        newsDone.textContent = d.correo === false ? t.newsOkNoMail : t.newsOk;
-      }).catch(function () {
-        newsDone.textContent = '';
-        setErr(newsMail, t.newsFail);
-      }).finally(function () { newsBtn.disabled = false; });
-    }, Math.max(0, 2200 - (Date.now() - newsTime)));
-  });
-
-  id('year').textContent = new Date().getFullYear();
-  setLang(lang());
+  document.addEventListener('ak:lang', syncLang);
+  syncLang();
 })();

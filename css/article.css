@@ -1,0 +1,96 @@
+/* =========================================================
+   Aneker · Blog (índice y artículos) y páginas legales.
+   Se carga después de site.css, que aporta colores, cabecera y pie.
+   ========================================================= */
+.back-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: var(--text-3); }
+.back-link:hover { color: var(--ink); }
+.lang-banner, .en-note { margin: 12px 0 24px; padding: 12px 18px; border-radius: 14px; background: var(--blue-soft); font-size: 15px; }
+
+/* ---------- Índice ---------- */
+.blog-top { padding: 48px 0 40px; background: var(--hero); }
+.blog-top h1, .article-title { font-size: 36px; font-weight: 500; line-height: 1.14; letter-spacing: -0.025em; }
+.blog-top p { margin-top: 14px; max-width: 620px; font-size: 18px; color: var(--text-2); }
+.blog-top p.lang-note { font-size: 15px; color: var(--text-3); }
+.articles { display: grid; gap: 20px; padding-top: 8px; padding-bottom: calc(var(--sec) * 1.5); }
+.article-item { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); box-shadow: var(--shadow); transition: box-shadow .25s ease, border-color .25s ease; }
+.article-item:hover { border-color: var(--blue); box-shadow: var(--shadow-2); }
+.article-thumb { aspect-ratio: 16 / 9; overflow: hidden; background: var(--soft); }
+.article-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s var(--ease); }
+.article-item > :not(.article-thumb) { margin-left: 24px; margin-right: 24px; }
+.article-item h2 { margin-top: 22px; font-size: 22px; line-height: 1.28; letter-spacing: -0.015em; }
+.article-item .article-dek { margin-top: 8px; margin-bottom: 18px; font-size: 16px; color: var(--text-2); }
+.article-meta { display: flex; flex-wrap: wrap; gap: 0 8px; margin-top: auto; margin-bottom: 24px; font-size: 14px; color: var(--text-3); }
+
+/* ---------- Artículo ---------- */
+.article-layout { display: grid; gap: 64px; max-width: 1240px; margin: 0 auto; padding: 20px var(--gap) calc(var(--sec) * 1.5); }
+.article-main { min-width: 0; }
+.article-byline { margin: 14px 0 12px; font-size: 15px; color: var(--text-3); }
+.byline-text { display: flex; flex-wrap: wrap; gap: 0 8px; }
+.byline-author { font-weight: 600; color: var(--ink); }
+.byline-author::after { content: "·"; margin-left: 8px; font-weight: 400; color: var(--text-3); }
+.article-main > .article-dek { margin: 16px 0 32px; font-size: 19px; color: var(--text-2); }
+.article-hero-img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 36px; border-radius: var(--r); background: var(--soft); }
+
+.article-body { font-size: 17px; line-height: 1.72; color: var(--text-2); }
+.article-body p { margin: 0 0 1.25em; }
+.article-body h2 { margin: 2em 0 .6em; font-size: 25px; line-height: 1.25; letter-spacing: -0.018em; color: var(--ink); }
+.article-body h3 { margin: 1.7em 0 .5em; font-size: 20px; line-height: 1.35; color: var(--ink); }
+.article-body ul, .article-body ol, .doc ul { margin: 0 0 1.4em; padding-left: 1.4em; }
+.article-body ul, .doc ul { list-style: disc; }
+.article-body ol { list-style: decimal; }
+.article-body li { margin-bottom: .6em; padding-left: .2em; }
+.article-body li::marker, .doc li::marker { color: var(--blue); font-weight: 600; }
+.article-body strong { font-weight: 600; color: var(--ink); }
+.article-body a, .doc a { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.article-body a:hover, .doc a:hover { color: var(--ink); }
+.article-body img { height: auto; margin: 2.2em 0; border: 1px solid var(--line); border-radius: 18px; background: #fff; }
+.pull-quote { margin: 2em 0; padding: 24px 26px; border-radius: var(--r); background: var(--soft); font-size: 20px; line-height: 1.45; letter-spacing: -0.01em; color: var(--ink); }
+.pull-quote p:last-child { margin: 0; }
+.article-body .checklist { display: grid; gap: 10px; padding: 0; list-style: none; }
+.checklist li { position: relative; margin: 0; padding: 14px 18px 14px 50px !important; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.checklist li::before { content: ""; position: absolute; left: 18px; top: 19px; width: 18px; height: 18px; border: 2px solid var(--edge); border-radius: 6px; }
+.contact-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 48px; padding: 28px; border-radius: var(--r); background: var(--top); }
+.contact-cta p { font-size: 20px; line-height: 1.35; }
+
+/* Más artículos */
+.sidebar-section { display: grid; gap: 28px; }
+.sidebar-title { font-size: 18px; font-weight: 500; }
+.sidebar-article { display: block; }
+.sidebar-article-thumb { aspect-ratio: 16 / 9; margin-bottom: 12px; overflow: hidden; border-radius: 16px; background: var(--soft); }
+.sidebar-article-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.sidebar-article-meta { display: flex; gap: 8px; margin-bottom: 4px; font-size: 14px; color: var(--text-3); }
+.sidebar-article-title { font-size: 17px; line-height: 1.35; }
+.sidebar-article:hover .sidebar-article-title { color: var(--blue); }
+.sidebar-article-excerpt { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+
+/* ---------- Páginas legales ---------- */
+.doc { max-width: 860px; margin: 0 auto; padding: 40px var(--gap) calc(var(--sec) * 1.5); font-size: 16px; line-height: 1.7; color: var(--text-2); }
+.doc .kicker { margin-bottom: 8px; font-size: 15px; font-weight: 500; color: var(--blue); }
+.doc h1 { color: var(--ink); }
+.doc .updated { margin: 10px 0 24px; font-size: 15px; color: var(--text-3); }
+.doc h2 { display: flex; align-items: baseline; gap: 12px; margin: 38px 0 12px; font-size: 21px; line-height: 1.3; letter-spacing: -0.012em; color: var(--ink); }
+.doc h2 .n { font-size: 14px; color: var(--blue); }
+.doc p { margin: 0 0 14px; }
+.doc li { margin-bottom: 6px; }
+.doc b { font-weight: 600; color: var(--ink); }
+.doc dl { display: grid; gap: 2px; margin: 0 0 14px; padding: 22px 24px; border-radius: var(--r); background: var(--soft); }
+.doc dt { font-size: 14px; color: var(--text-3); }
+.doc dd { margin: 0 0 10px; color: var(--ink); overflow-wrap: anywhere; }
+.fill { padding: 1px 8px; border-radius: 6px; background: #FAEBD3; color: #111; font-size: 14px; }
+
+@media (min-width: 768px) {
+  .blog-top { padding: 64px 0 52px; }
+  .blog-top h1 { font-size: clamp(44px, 5vw, 60px); }
+  .article-title { font-size: clamp(38px, 4vw, 50px); }
+  .articles { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .article-item > :not(.article-thumb) { margin-left: 30px; margin-right: 30px; }
+  .article-item h2 { font-size: 25px; }
+  .article-layout { grid-template-columns: minmax(0, 1fr) clamp(200px, 25vw, 300px); gap: clamp(36px, 7vw, 100px); align-items: start; padding-top: 32px; }
+  .article-main { max-width: 740px; }
+  .article-body { font-size: 18px; }
+  .article-body h2 { font-size: 29px; }
+  .pull-quote { padding: 32px 36px; font-size: 23px; }
+  .doc { padding-top: 64px; }
+  .doc dl { grid-template-columns: 170px minmax(0, 1fr); gap: 10px 20px; }
+  .doc dd { margin: 0; }
+}

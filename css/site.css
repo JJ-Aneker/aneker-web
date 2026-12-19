@@ -1,6 +1,6 @@
 /* =========================================================
-   Aneker · portada. Móvil primero; un único salto en 768px.
-   Dos temas con data-theme (clave ak-theme, la misma que el Cuaderno).
+   Aneker · estilos comunes y portada. Móvil primero; un único salto en 768px.
+   Dos temas con data-theme (clave ak-theme, común a toda la web).
    ========================================================= */
 :root {
   --bg: #FFFFFF; --soft: #F5F4F2; --card: #FFFFFF; --field: #FFFFFF;
@@ -89,6 +89,8 @@ h4 { font-size: 15px; font-weight: 600; line-height: 1.4; }
 .theme:hover { background: var(--soft); color: var(--ink); }
 .theme svg { width: 20px; height: 20px; }
 :root[data-theme="dark"] .theme .moon, :root:not([data-theme="dark"]) .theme .sun { display: none; }
+
+.menu nav a[aria-current] { color: var(--ink); font-weight: 600; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 48px 0 var(--sec); background: var(--hero); text-align: center; }
@@ -185,7 +187,7 @@ h4 { font-size: 15px; font-weight: 600; line-height: 1.4; }
 .net ul { display: flex; flex-wrap: wrap; gap: 10px; }
 .net li { padding: 8px 16px; border-radius: 999px; background: var(--soft); font-size: 15px; color: var(--text-2); }
 
-/* ---------- Cuaderno ---------- */
+/* ---------- Blog ---------- */
 .posts { display: grid; gap: 32px 24px; }
 .posts a { display: block; }
 .posts .pic { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 18px; background: var(--soft); transition: transform .5s var(--ease); }

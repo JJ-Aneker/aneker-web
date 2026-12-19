@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-theme="light">
+<html lang="es" data-lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,21 +8,50 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="legal.css">
-<script>try{var t=localStorage.getItem('ak-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='44' fill='%23E0563B' transform='translate(64 0) scale(-1 1)'%3Ek%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    var root = document.documentElement, lang = null, theme = null;
+    try { lang = localStorage.getItem('ak-lang'); theme = localStorage.getItem('ak-theme'); } catch (e) {}
+    if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+    if (lang !== 'es' && lang !== 'en') lang = (navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+    root.setAttribute('data-lang', lang);
+    root.setAttribute('lang', lang);
+  })();
+</script>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/article.css">
 </head>
 <body>
-<main class="sheet">
-  <header class="top">
-    <a class="logo" href="/">ane<span class="k">k</span>er</a>
-    <a class="back mono" href="/">Volver a aneker.es</a>
-  </header>
+<a class="skip" href="#contenido"><span data-l="es">Saltar al contenido</span><span data-l="en">Skip to content</span></a>
 
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Aneker">ane<span class="k">k</span>er</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span data-when="closed"><span data-l="es">Menú</span><span data-l="en">Menu</span></span><span data-when="open" hidden><span data-l="es">Cerrar</span><span data-l="en">Close</span></span></button>
+    <div class="menu" id="menu">
+      <nav aria-label="Principal" data-label-es="Principal" data-label-en="Main">
+        <a href="/#servicios"><span data-l="es">Servicios</span><span data-l="en">Services</span></a>
+        <a href="/#metodo"><span data-l="es">Cómo trabajamos</span><span data-l="en">How we work</span></a>
+        <a href="/#planes"><span data-l="es">Planes</span><span data-l="en">Plans</span></a>
+        <a href="/blog/">Blog</a>
+        <a href="/#herramientas"><span data-l="es">Herramientas</span><span data-l="en">Tools</span></a>
+      </nav>
+      <div class="end">
+        <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+        <button type="button" class="theme" id="themeBtn" aria-label="Cambiar a modo oscuro"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+        <a class="btn" href="/#contacto"><span data-l="es">Hablemos</span><span data-l="en">Let’s talk</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="doc" id="contenido">
   <article>
-    <div class="kicker mono">Protección de datos</div>
-    <h1>Política de <b>privacidad</b></h1>
-    <div class="updated mono">Última actualización: octubre de 2026</div>
+    <div class="kicker">Protección de datos</div>
+    <h1 class="article-title">Política de privacidad</h1>
+    <div class="updated">Última actualización: diciembre de 2026</div>
 
     <p class="en-note">Privacy policy under the EU General Data Protection Regulation (GDPR). The legal texts of this website are provided in Spanish.</p>
 
@@ -42,14 +71,14 @@
       <li>Nombre y dirección de email.</li>
       <li>Empresa y área de interés, si las indicas.</li>
       <li>El contenido de tu mensaje.</li>
-      <li>Solo tu email, si te suscribes a los artículos del Cuaderno.</li>
+      <li>Solo tu email, si te suscribes a los artículos del Blog.</li>
     </ul>
     <p>No te pedimos datos especialmente sensibles. Por favor, no los incluyas en tu mensaje.</p>
 
     <h2><span class="n">03</span>Para qué los usamos</h2>
     <ul>
       <li>Responder a tu consulta.</li>
-      <li>Enviarte los artículos del Cuaderno, si te suscribes. Puedes darte de baja cuando quieras respondiendo BAJA a cualquiera de esos correos.</li>
+      <li>Enviarte los artículos del Blog, si te suscribes. Puedes darte de baja cuando quieras respondiendo BAJA a cualquiera de esos correos.</li>
       <li>Preparar y enviarte una propuesta, si nos la pides.</li>
       <li>Mantener el contacto mientras dure la relación profesional.</li>
     </ul>
@@ -62,7 +91,7 @@
     </ul>
 
     <h2><span class="n">05</span>Cuánto tiempo los conservamos</h2>
-    <p>Mientras sean necesarios para atender tu consulta o mantener la relación profesional. Si te suscribes al Cuaderno, hasta que te des de baja. Después, solo durante los plazos que exija la ley y, pasados estos, se eliminan.</p>
+    <p>Mientras sean necesarios para atender tu consulta o mantener la relación profesional. Si te suscribes al Blog, hasta que te des de baja. Después, solo durante los plazos que exija la ley y, pasados estos, se eliminan.</p>
 
     <h2><span class="n">06</span>Quién más puede acceder a ellos</h2>
     <p>No cedemos tus datos a terceros, salvo obligación legal. Para que esta web funcione usamos proveedores que pueden tratar datos en nuestro nombre, con las garantías que exige el RGPD:</p>
@@ -89,9 +118,19 @@
     <p>Podemos actualizar esta política para adaptarla a cambios legales o del servicio. La fecha de la última actualización aparece al principio de esta página.</p>
   </article>
 </main>
-<footer class="mono">
-  <span>© 2026 Aneker</span>
-  <span><a href="aviso-legal.html">Aviso legal</a>&nbsp;&nbsp;<a href="privacidad.html">Privacidad</a></span>
+
+<footer>
+  <div class="wrap cols">
+    <div class="about"><a class="logo" href="/" aria-label="Aneker">ane<span class="k">k</span>er</a>
+      <p data-l="es">Consultoría de procesos, gestión documental e IA aplicada. Otra mirada. Mejores resultados.</p><p data-l="en">Process consulting, document management and applied AI. A different view. Better results.</p>
+      <form class="news" id="news" novalidate><label for="n-email"><span data-l="es">Recibe los artículos del Blog</span><span data-l="en">Get the Blog articles</span></label><div><input id="n-email" type="email" autocomplete="email" placeholder="Tu correo de trabajo" aria-describedby="e-news"><button class="btn" type="submit"><span data-l="es">Suscribirme</span><span data-l="en">Subscribe</span></button></div><p class="note"><span data-l="es">Te enviaremos una confirmación. Consulta la <a href="/privacidad.html">política de privacidad</a>.</span><span data-l="en">We will send you a confirmation. See the <a href="/privacidad.html">privacy policy</a>.</span></p><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" id="e-news" role="status"></p><p class="done" id="ok-news" role="status"></p></form></div>
+    <div><h2>Aneker</h2><ul><li><a href="/#metodo"><span data-l="es">Cómo trabajamos</span><span data-l="en">How we work</span></a></li><li><a href="/#planes"><span data-l="es">Planes</span><span data-l="en">Plans</span></a></li><li><a href="/blog/">Blog</a></li><li><a href="/#herramientas"><span data-l="es">Herramientas</span><span data-l="en">Tools</span></a></li></ul></div>
+    <div><h2><span data-l="es">Servicios</span><span data-l="en">Services</span></h2><ul><li><a href="/#servicios"><span data-l="es">Procesos</span><span data-l="en">Processes</span></a></li><li><a href="/#servicios"><span data-l="es">Gestión documental</span><span data-l="en">Document management</span></a></li><li><a href="/#servicios"><span data-l="es">IA aplicada</span><span data-l="en">Applied AI</span></a></li><li><a href="/#servicios"><span data-l="es">Todos</span><span data-l="en">All</span></a></li></ul></div>
+    <div><h2><span data-l="es">Contacto</span><span data-l="en">Contact</span></h2><ul><li><a href="mailto:hola@aneker.es">hola@aneker.es</a></li><li><a href="https://www.linkedin.com/company/aneker" target="_blank" rel="noopener">LinkedIn<span class="sr"><span data-l="es"> (se abre en una pestaña nueva)</span><span data-l="en"> (opens in a new tab)</span></span></a></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© <span id="year">2026</span> Aneker. <span data-l="es">Todos los derechos reservados.</span><span data-l="en">All rights reserved.</span></span><nav aria-label="Legal"><a href="/privacidad.html"><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></a><a href="/aviso-legal.html"><span data-l="es">Aviso legal</span><span data-l="en">Legal notice</span></a></nav></div>
 </footer>
+
+<script src="/js/site.js"></script>
 </body>
 </html>

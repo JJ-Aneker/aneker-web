@@ -1,4 +1,4 @@
-# Guía para crear nuevos artículos del Cuaderno
+# Guía para crear nuevos artículos del Blog
 
 Esta guía describe el estilo y formato editorial para mantener consistencia en todos los artículos.
 
@@ -8,13 +8,13 @@ Esta guía describe el estilo y formato editorial para mantener consistencia en 
 
 1. **Copiar el template base:**
    ```bash
-   cp cuaderno/agentes-que-leen-facturas/index.html cuaderno/[nuevo-slug]/index.html
+   cp blog/agentes-que-leen-facturas/index.html blog/[nuevo-slug]/index.html
    ```
    ⚠️ **Importante:** Usar siempre `agentes-que-leen-facturas/index.html` como base, NO los otros artículos.
 
 2. **Actualizar metadata** (buscar y reemplazar):
    - Título del artículo
-   - URL canónica (`/cuaderno/[nuevo-slug]/`)
+   - URL canónica (`/blog/[nuevo-slug]/`)
    - Descripción/dek
    - Imagen hero y thumbnail
    - Fecha de publicación
@@ -27,7 +27,7 @@ Esta guía describe el estilo y formato editorial para mantener consistencia en 
    - Sidebar "Historias del día" (actualizar links)
 
 4. **Añadir al índice:**
-   - Editar `cuaderno/index.html`
+   - Editar `blog/index.html`
    - Añadir tarjeta del nuevo artículo en el grid
 
 ## ⚠️ Reglas CSS críticas
@@ -121,7 +121,7 @@ Incluir al final del `<article>`, antes de `</main>`:
   <div class="sidebar-section">
     <h3 class="sidebar-title">Historias del día</h3>
     
-    <a href="/cuaderno/[slug]/" class="sidebar-article">
+    <a href="/blog/[slug]/" class="sidebar-article">
       <div class="sidebar-article-thumb">
         <img src="/img/cuaderno/[nombre]-thumb.webp" alt="[título]" width="400" height="225" loading="lazy">
       </div>
@@ -202,7 +202,7 @@ Para cada artículo crear 2 imágenes:
 ### 2. Thumbnail (miniatura)
 - **Nombre:** `[slug]-thumb.webp`
 - **Dimensiones:** 800×450px (16:9)
-- **Uso:** Índice del cuaderno y sidebar
+- **Uso:** Índice del Blog y sidebar
 - **Peso:** < 100 KB
 
 ### Procesamiento de imágenes
@@ -218,7 +218,7 @@ Actualizar en el `<head>`:
 ```html
 <title>[Título] · Aneker</title>
 <meta name="description" content="[Dek del artículo]">
-<link rel="canonical" href="https://aneker.es/cuaderno/[slug]/">
+<link rel="canonical" href="https://aneker.es/blog/[slug]/">
 
 <!-- Open Graph -->
 <meta property="og:title" content="[Título]">
@@ -252,7 +252,7 @@ Actualizar en el `<head>`:
 - [ ] Sidebar con 2-3 artículos relacionados
 - [ ] Metadata og:image actualizada
 - [ ] Schema JSON-LD con fecha correcta
-- [ ] Añadido al índice `/cuaderno/index.html`
+- [ ] Añadido al índice `/blog/index.html`
 - [ ] Probado en móvil (layout responsive)
 
 ## Tono editorial

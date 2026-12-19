@@ -1,4 +1,4 @@
-// POST /api/suscripcion: formulario «Recibe los artículos del Cuaderno» del pie.
+// POST /api/suscripcion: formulario «Recibe los artículos del Blog» del pie.
 // Sigue el mismo recorrido que una solicitud de demo de Nagare:
 // 1) valida y filtra bots; 2) registra la solicitud; 3) avisa a Aneker y confirma al solicitante.
 //
@@ -40,27 +40,27 @@ async function guardar(fila) {
 
 const TEXTOS = {
   es: {
-    asunto: 'Te has suscrito al Cuaderno de Aneker',
+    asunto: 'Te has suscrito al Blog de Aneker',
     titulo: 'Suscripción recibida',
     parrafos: [
       'Hola,',
       'Gracias por tu interés. Hemos registrado tu correo y te avisaremos cuando publiquemos un artículo nuevo sobre procesos, gestión documental e IA.',
       'Mientras tanto, puedes leer los artículos ya publicados.'
     ],
-    boton: 'Ir al Cuaderno',
+    boton: 'Ir al Blog',
     baja: 'Recibes este correo porque alguien ha escrito esta dirección en aneker.es. Si no has sido tú, o quieres darte de baja, responde con la palabra BAJA.',
     privacidad: 'Política de privacidad',
     firma: 'El equipo de Aneker'
   },
   en: {
-    asunto: 'You have subscribed to the Aneker Notebook',
+    asunto: 'You have subscribed to the Aneker Blog',
     titulo: 'Subscription received',
     parrafos: [
       'Hello,',
       'Thank you for your interest. We have registered your email and will let you know when we publish a new article on processes, document management and AI. Articles are written in Spanish.',
       'In the meantime, you can read the articles already published.'
     ],
-    boton: 'Go to the Notebook',
+    boton: 'Go to the Blog',
     baja: 'You are receiving this email because someone entered this address at aneker.es. If it wasn’t you, or you want to unsubscribe, reply with the word UNSUBSCRIBE.',
     privacidad: 'Privacy policy',
     firma: 'The Aneker team'
@@ -79,13 +79,13 @@ function confirmacion(idioma) {
 <tr><td style="padding:28px 40px 36px;color:#555555;font-size:16px;line-height:1.6;">
 <h1 style="margin:0 0 20px;font-size:26px;line-height:1.25;font-weight:600;color:#111111;">${t.titulo}</h1>
 ${t.parrafos.map(p => `<p style="margin:0 0 16px;">${p}</p>`).join('\n')}
-<p style="margin:28px 0;"><a href="https://aneker.es/cuaderno/" style="display:inline-block;background:#111111;color:#FFFFFF;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:999px;">${t.boton}</a></p>
+<p style="margin:28px 0;"><a href="https://aneker.es/blog/" style="display:inline-block;background:#111111;color:#FFFFFF;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:999px;">${t.boton}</a></p>
 <p style="margin:0;"><strong style="color:#111111;">${t.firma}</strong></p>
 </td></tr>
 <tr><td style="padding:22px 40px;border-top:1px solid #E5E5E5;font-size:13px;line-height:1.6;color:#666666;">${t.baja}<br><a href="https://aneker.es/privacidad/" style="color:#2B6CA8;">${t.privacidad}</a></td></tr>
 </table></td></tr></table>
 </body></html>`;
-  const text = [t.titulo, '', ...t.parrafos.flatMap(p => [p, '']), 'https://aneker.es/cuaderno/', '', t.firma, '', '--', t.baja, `${t.privacidad}: https://aneker.es/privacidad/`].join('\n');
+  const text = [t.titulo, '', ...t.parrafos.flatMap(p => [p, '']), 'https://aneker.es/blog/', '', t.firma, '', '--', t.baja, `${t.privacidad}: https://aneker.es/privacidad/`].join('\n');
   return { subject: t.asunto, text, html };
 }
 
@@ -135,9 +135,9 @@ module.exports = async (req, res) => {
   try {
     await transporte.sendMail({
       from: { name: 'Web Aneker', address: SMTP_USER }, to: MAIL_TO, replyTo: email,
-      subject: `Nueva solicitud: suscripción al Cuaderno (${email})`,
-      text: `NUEVA SOLICITUD: SUSCRIPCIÓN AL CUADERNO\n\nCorreo: ${email}\nIdioma: ${idioma}\nFecha: ${fecha}\n\n${estado}`,
-      html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111111"><h2 style="margin:0 0 12px">Nueva solicitud: suscripción al Cuaderno</h2><p><b>Correo:</b> ${escapar(email)}<br><b>Idioma:</b> ${idioma}<br><b>Fecha:</b> ${escapar(fecha)}</p><p style="color:#666666">${estado}</p></div>`
+      subject: `Nueva solicitud: suscripción al Blog (${email})`,
+      text: `NUEVA SOLICITUD: SUSCRIPCIÓN AL BLOG\n\nCorreo: ${email}\nIdioma: ${idioma}\nFecha: ${fecha}\n\n${estado}`,
+      html: `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#111111"><h2 style="margin:0 0 12px">Nueva solicitud: suscripción al Blog</h2><p><b>Correo:</b> ${escapar(email)}<br><b>Idioma:</b> ${idioma}<br><b>Fecha:</b> ${escapar(fecha)}</p><p style="color:#666666">${estado}</p></div>`
     });
     avisado = true;
   } catch (e) {

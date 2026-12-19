@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/cuaderno", "destination": "/blog/", "permanent": true },
+    { "source": "/cuaderno/:resto(.*)", "destination": "/blog/:resto", "permanent": true }
+  ]
 }

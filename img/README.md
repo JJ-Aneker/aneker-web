@@ -22,7 +22,7 @@ Esta carpeta contiene las imágenes de la web. Si falta alguna, la web muestra u
   - Formato: PNG
   - Peso máximo: 300 KB
 
-### Cuaderno (artículos)
+### Blog (artículos)
 - **articulo-1.jpg** - Persona revisando documentos en papel
 - **articulo-2.jpg** - Estanterías de archivo
 - **articulo-3.jpg** - Planificación de un proyecto en una pizarra
