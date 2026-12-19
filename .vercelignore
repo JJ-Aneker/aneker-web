@@ -1,0 +1,7 @@
+# No se publican con la web
+supabase/
+maqueta/
+aneker-rediseno/
+*.zip
+PRODUCT.md
+.impeccable/

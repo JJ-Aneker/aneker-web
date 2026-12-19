@@ -12,899 +12,191 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314203A'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Arial Black,Arial,sans-serif' font-weight='900' font-size='44' fill='%23E0563B' transform='translate(64 0) scale(-1 1)'%3Ek%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
 <script>
   (function () {
-    var root = document.documentElement, theme = null, lang = null;
-    try { theme = localStorage.getItem('ak-theme'); lang = localStorage.getItem('ak-lang'); } catch (e) {}
+    var root = document.documentElement, lang = null, theme = null;
+    try { lang = localStorage.getItem('ak-lang'); theme = localStorage.getItem('ak-theme'); } catch (e) {}
     if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
-    if (lang !== 'es' && lang !== 'en') {
-      lang = (navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
-    }
+    if (lang !== 'es' && lang !== 'en') lang = (navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
     root.setAttribute('data-lang', lang);
     root.setAttribute('lang', lang);
   })();
 </script>
-<link rel="stylesheet" href="css/base.css">
-<style>
-  /* ---------- Portada: la marca pequeña aparece al bajar ---------- */
-  .bar { border-bottom-color: transparent; }
-  .bar.scrolled { border-bottom-color: var(--line); }
-  .bar .mark { opacity: 0; transition: opacity 200ms var(--ease-out); }
-  .bar.scrolled .mark { opacity: 1; }
-
-  /* ---------- Portada ---------- */
-  .hero {
-    position: relative;
-    min-height: 65vh;
-    display: flex;
-    align-items: center;
-    background-image: linear-gradient(135deg, rgba(20, 32, 58, 0.92) 0%, rgba(20, 32, 58, 0.85) 100%), url("img/portada.jpg");
-    background-size: cover;
-    background-position: center;
-    padding: 100px 0 70px;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 20% 50%, rgba(194, 59, 34, 0.15) 0%, transparent 50%);
-    pointer-events: none;
-  }
-  .hero .wrap {
-    position: relative;
-    z-index: 1;
-    text-align: center;
-    max-width: 1000px;
-  }
-  .hero .mark {
-    display: inline-block;
-    font-size: clamp(48px, 8vw, 80px);
-    line-height: 1;
-    margin: 0 0 48px -0.04em;
-    color: #FFFFFF;
-    opacity: 0.95;
-  }
-  .hero .mark .k { animation: flip 1.1s cubic-bezier(.6,0,.2,1) .5s both; }
-  @keyframes flip {
-    0% { transform: perspective(600px) rotateY(0deg); }
-    100% { transform: perspective(600px) rotateY(180deg); }
-  }
-  .hero h1 {
-    margin: 0 0 24px;
-    font-size: clamp(40px, 5.5vw, 72px);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    color: #FFFFFF;
-    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
-  }
-  .hero p {
-    margin: 0 auto 40px;
-    font-size: clamp(18px, 2vw, 22px);
-    line-height: 1.5;
-    max-width: 700px;
-    color: rgba(255, 255, 255, 0.92);
-    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.3);
-  }
-  .hero .link { color: rgba(255, 255, 255, 0.95); text-decoration-color: rgba(255, 255, 255, 0.4); }
-  .hero .link:hover { text-decoration-color: #FFFFFF; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; }
-
-  /* ---------- Secciones ---------- */
-  section.block {
-    padding: 120px 0;
-    border-top: 1px solid var(--line);
-    position: relative;
-  }
-  section.block::before {
-    content: '';
-    position: absolute;
-    top: -1px;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--red) 50%, transparent);
-    opacity: 0.3;
-  }
-  .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; margin-bottom: 72px; }
-  .head h2 { margin: 0; font-size: clamp(36px, 4.5vw, 56px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; color: var(--ink); }
-  .head p { margin: 12px 0 0; max-width: 34em; font-size: clamp(17px, 1.8vw, 20px); line-height: 1.5; }
-
-  /* Servicios: antes / después */
-  .ledger { border-top: 2px solid var(--ink); }
-  .ledger-head, .row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
-  .ledger-head { padding: 14px 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
-  .ledger-head span:last-child { color: var(--ink); font-weight: 600; }
-  .row { padding: 30px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-  .row h3 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); line-height: 1.2; }
-  .row .before { color: var(--muted); margin: 0; font-size: 16px; }
-  .row .after { color: var(--ink); margin: 0; font-size: 16px; }
-  .row .tag { display: none; }
-
-  /* Método */
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; counter-reset: s; }
-  .step { position: relative; padding-top: 72px; }
-  .step::before {
-    counter-increment: s; content: counter(s);
-    position: absolute; top: 0; left: 0;
-    width: 48px; height: 48px; border-radius: 50%;
-    border: 2px solid var(--ink); color: var(--ink);
-    font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 20px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .step:not(:last-child)::after { content: ""; position: absolute; top: 24px; left: 60px; right: -32px; height: 2px; background: var(--line); }
-  .step h3 { margin: 0 0 12px; font-size: clamp(21px, 2.2vw, 24px); font-weight: 800; color: var(--ink); letter-spacing: -0.015em; }
-  .step p { margin: 0; font-size: clamp(16px, 1.6vw, 18px); line-height: 1.55; }
-
-  /* Equipo */
-  .team-text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
-  .team-text p { margin: 0 0 20px; font-size: clamp(16px, 1.6vw, 18px); line-height: 1.6; }
-  .support { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; margin-top: 80px; padding-top: 56px; border-top: 1px solid var(--line); }
-  .support h3 { margin: 0 0 12px; font-size: clamp(24px, 2.5vw, 28px); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
-  .support .agents-note { margin: 0 0 24px; font-size: clamp(16px, 1.6vw, 18px); color: var(--muted); line-height: 1.55; }
-  .agents, .roles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .agents li, .roles li { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-  .agents b { font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 19px; letter-spacing: -0.03em; color: var(--ink); }
-  .agents b::first-letter { color: var(--red-text); }
-  .agents b small { display: block; margin-top: 2px; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 600; font-size: 12.5px; letter-spacing: 0; color: var(--muted); }
-  .agents b small::first-letter { color: inherit; }
-  .agents span.what, .roles span.what { font-size: 15.5px; line-height: 1.5; }
-  .roles li { grid-template-columns: 11.5rem minmax(0, 1fr); }
-  .roles b { font-weight: 700; font-size: 15.5px; color: var(--ink); line-height: 1.35; }
-
-  /* Herramientas */
-  .tool { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
-  .tool h3 { margin: 0 0 10px; font-size: 32px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
-  .tool p { margin: 0 0 18px; }
-  .tool ul { margin: 0 0 28px; padding-left: 20px; }
-  .tool li { margin-bottom: 6px; font-size: 17px; }
-  .tool small { display: block; margin-top: 4px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; color: var(--muted); }
-  .screen {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 18px;
-    box-shadow:
-      0 30px 60px -30px rgba(20, 32, 58, .35),
-      0 0 0 1px rgba(194, 59, 34, 0.1);
-    transition: transform .3s ease, box-shadow .3s ease;
-  }
-  .screen svg { display: block; width: 100%; height: auto; }
-  .s-bg { fill: var(--page); } .s-ink { fill: var(--ink); } .s-line { fill: var(--line); } .s-red { fill: var(--red); } .s-tint { fill: var(--tint); }
-
-  .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px; }
-  .tool-card {
-    position: relative;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 4px 20px -8px rgba(20, 32, 58, .15);
-    transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 320ms ease, border-color 200ms ease;
-  }
-  .tool-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--red);
-    opacity: 0;
-    transition: opacity 280ms ease;
-  }
-  .tool-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 32px -8px rgba(20, 32, 58, .28);
-    border-color: color-mix(in srgb, var(--red) 20%, var(--line));
-  }
-  .tool-card:hover::before { opacity: 1; }
-  .tool-card-img {
-    position: relative;
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-  }
-  .tool-card-img img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .tool-card:hover .tool-card-img img { transform: scale(1.03); }
-  .tool-card-img::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 0%, rgba(20, 32, 58, 0.03) 100%);
-    pointer-events: none;
-  }
-  .tool-card-body { padding: 32px; }
-  .tool-card h3 {
-    margin: 0 0 12px;
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    color: var(--ink);
-    transition: color 200ms ease;
-  }
-  .tool-card:hover h3 { color: var(--red-text); }
-  .tool-card p { margin: 0 0 20px; font-size: 16px; }
-  .tool-card ul {
-    margin: 0 0 24px;
-    padding-left: 20px;
-    font-size: 15.5px;
-    line-height: 1.6;
-  }
-  .tool-card li { margin-bottom: 6px; }
-  .tool-card .link { font-size: 15px; }
-  .tool-card small {
-    display: block;
-    margin-top: 8px;
-    font-size: 13.5px;
-    color: var(--muted);
-  }
-
-  /* Contacto */
-  .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
-  .mail { display: inline-block; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: clamp(20px, 2.3vw, 30px); letter-spacing: -0.025em; color: var(--ink); text-decoration: none; border-bottom: 3px solid var(--red); line-height: 1.15; margin: 8px 0 20px; padding: 8px 0 4px; word-break: break-word; }
-  .mail:hover { color: var(--red-text); }
-  .other { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-  .other a { display: inline-flex; align-items: center; min-height: 44px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 17px; font-weight: 500; color: var(--ink); text-underline-offset: 5px; text-decoration-color: var(--line); text-decoration-thickness: 2px; }
-  .other a:hover { text-decoration-color: var(--red); }
-  form {
-    display: grid;
-    gap: 18px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 28px;
-    box-shadow: 0 4px 20px -8px rgba(20, 32, 58, .15);
-  }
-  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
-  .field { display: grid; gap: 6px; align-content: start; }
-  label { font-size: 14px; font-weight: 500; color: var(--ink); }
-  .opt { font-weight: 400; color: var(--muted); }
-  input, select, textarea {
-    font-size: 16px; color: var(--ink); background: var(--page);
-    border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; width: 100%;
-  }
-  textarea { min-height: 130px; resize: vertical; line-height: 1.5; }
-  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; border-color: var(--ink); }
-  [aria-invalid="true"] { border-color: var(--red-text); box-shadow: inset 0 0 0 1px var(--red-text); }
-  .err { margin: 0; font-size: 14px; line-height: 1.4; color: var(--red-text); }
-  .err:empty { display: none; }
-  .counter { margin: 0; font-size: 13px; color: var(--muted); text-align: right; }
-  .consent { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; color: var(--text); line-height: 1.5; cursor: pointer; padding: 4px 0; }
-  .consent input { width: 22px; height: 22px; margin: 1px 0 0; padding: 0; flex-shrink: 0; accent-color: var(--red); cursor: pointer; }
-  .consent a { color: var(--ink); text-underline-offset: 3px; display: inline-block; padding: 10px 0; margin: -10px 0; }
-  .status { font-family: 'Schibsted Grotesk', sans-serif; font-size: 15px; line-height: 1.5; margin: 0; padding: 14px 16px; border-radius: 12px; }
-  .status:empty { display: none; }
-  .status.is-info { background: var(--tint); color: var(--ink); }
-  .status.is-ok { background: var(--tint); color: var(--ink); box-shadow: inset 3px 0 0 #2F7A4F; }
-  .status.is-err { background: color-mix(in srgb, var(--red) 10%, var(--surface)); color: var(--ink); box-shadow: inset 3px 0 0 var(--red); }
-  .status a { color: var(--red-text); font-weight: 600; }
-  .hp { position: absolute; left: -9999px; }
-
-
-  /* ---------- Imágenes ---------- */
-  .photo { position: relative; margin: 0; overflow: hidden; border-radius: 18px; background: var(--tint); }
-  .photo img, .photo picture { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .photo.empty img { display: none; }
-  .photo .hint { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; text-align: center; padding: 24px;
-    font-family: 'Schibsted Grotesk', sans-serif; font-size: 15px; color: var(--muted); }
-  .photo.empty { background: var(--line); }
-  .photo.empty .hint { display: flex; color: var(--ink); }
-  .reveal::after { content: ""; position: absolute; inset: 0; background: var(--page); transform-origin: 50% 0; transition: transform 1.1s cubic-bezier(.6,0,.2,1); pointer-events: none; }
-  .reveal.in::after { transform: scaleY(0); }
-
-
-  /* ---------- Portada: el mismo papeleo, antes y después ---------- */
-  .turn {
-    position: relative; margin: 72px 0 0;
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
-    background: var(--surface);
-    box-shadow: 0 30px 60px -40px rgba(20, 32, 58, .35);
-  }
-  .turn-side { padding: 32px 36px 36px; min-width: 0; }
-  .turn-before { background: var(--tint); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
-  .turn-before .files { flex: 1; align-content: center; gap: 14px; padding-bottom: 8px; }
-  .turn-label { margin: 0 0 22px; font-size: 14px; font-weight: 600; color: var(--muted); }
-  .turn-after .turn-label { color: var(--ink); }
-  .files { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .files li {
-    display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%;
-    padding: 10px 14px 10px 10px; border-radius: 10px;
-    background: var(--surface); border: 1px solid var(--line);
-    box-shadow: 0 6px 14px -10px rgba(20, 32, 58, .4);
-    font-family: var(--mono); font-size: 13.5px; color: var(--text);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    transform: translateX(var(--x)) rotate(var(--r));
-  }
-  .files li > span:not(.ext) { overflow: hidden; text-overflow: ellipsis; }
-  .ext {
-    flex-shrink: 0; padding: 3px 6px; border-radius: 5px;
-    background: var(--tint); color: var(--muted);
-    font-size: 11px; font-weight: 600; letter-spacing: .02em;
-  }
-  .records { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
-  .records li {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline;
-    padding: 13px 0; border-bottom: 1px solid var(--line);
-  }
-  .records b { font-size: 16px; font-weight: 700; color: var(--ink); }
-  .records .path { grid-column: 1; font-size: 13.5px; color: var(--muted); }
-  .records .state {
-    grid-column: 2; grid-row: 1 / span 2; align-self: center;
-    display: inline-flex; align-items: center; gap: 7px;
-    font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap;
-  }
-  .records .state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
-  .records .state.is-ok::before { background: var(--ok); }
-  .turn-hinge {
-    position: absolute; top: 50%; left: calc(100% / 2.15); z-index: 2;
-    width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    background: var(--red); color: #FFFFFF; box-shadow: 0 0 0 6px var(--surface), 0 10px 24px -10px rgba(194, 59, 34, .7);
-    font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 26px; line-height: 1;
-    perspective: 400px;
-  }
-  .turn-hinge .k { display: inline-block; color: inherit; transform: scaleX(-1); margin: 0; }
-
-  /* El momento: la k gira y el papeleo queda en su sitio */
-  .turn.is-animated .turn-hinge .k { animation: hinge 900ms var(--ease-in-out) 1.4s both; }
-  .turn.is-animated .records li { animation: settle 600ms var(--ease-out) both; animation-delay: calc(1.9s + var(--i) * 90ms); }
-  @keyframes hinge { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
-  @keyframes settle { from { opacity: 0; transform: translateX(-14px); filter: blur(3px); } }
-
-  @media (max-width: 960px) {
-    .hero { min-height: 60vh; padding: 90px 0 60px; }
-    section.block { padding: 80px 0; }
-    .head { margin-bottom: 56px; }
-  }
-  @media (max-width: 640px) {
-    .hero { min-height: 55vh; padding: 70px 0 50px; }
-    .hero .mark { margin-bottom: 32px; }
-    section.block { padding: 64px 0; }
-    .head { margin-bottom: 40px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .turn.is-animated .turn-hinge .k, .turn.is-animated .records li { animation: none; }
-    .lens .dot { animation: none; }
-    .lens:hover { transform: none; }
-  }
-
-  /* ---------- Servicios: otra mirada ---------- */
-  .lens { display: inline-flex; align-items: center; gap: 14px; margin-top: 28px; min-height: 56px; padding: 0 28px 0 10px; border-radius: 999px;
-    border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-size: 17px; font-weight: 600; cursor: pointer;
-    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, box-shadow 200ms ease; }
-  .lens:hover { border-color: var(--red); transform: translateY(-1px); box-shadow: 0 4px 12px -4px rgba(194, 59, 34, 0.25); }
-  .lens .dot { width: 42px; height: 42px; border-radius: 50%; background: var(--red); color: #FFF; display: inline-flex; align-items: center; justify-content: center;
-    font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 20px; transition: transform .6s cubic-bezier(.6,0,.2,1);
-    animation: flipHint 2s cubic-bezier(0.16, 1, 0.3, 1) 1s 1; }
-  .lens:hover .dot { transform: rotateY(15deg); }
-  .flipped .lens .dot { transform: rotateY(180deg); animation: none; }
-  @keyframes flipHint {
-    0%, 100% { transform: rotateY(0deg); }
-    25% { transform: rotateY(20deg) scale(1.08); }
-    75% { transform: rotateY(-10deg); }
-  }
-  .rows { border-top: 2px solid var(--ink); margin-top: 48px; }
-  .srow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px; padding: 36px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-  .srow h3 { margin: 0; font-size: clamp(26px, 2.8vw, 32px); font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; }
-  .face { display: grid; perspective: 900px; }
-  .face > div { grid-area: 1 / 1; backface-visibility: hidden; transition: transform .7s cubic-bezier(.6,0,.2,1), opacity .5s ease; transition-delay: calc(var(--i) * 70ms); }
-  .face .side-a { transform: rotateX(0deg); }
-  .face .side-b { transform: rotateX(-90deg); opacity: 0; }
-  .flipped .face .side-a { transform: rotateX(90deg); opacity: 0; }
-  .flipped .face .side-b { transform: rotateX(0deg); opacity: 1; }
-  .face small { display: block; font-family: 'Schibsted Grotesk', sans-serif; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
-  .face .side-b small { color: var(--red-text); }
-  .face .side-a small { color: var(--ink); }
-  .face p { margin: 0; font-size: 18px; }
-  .face .side-a p { color: var(--ink); }
-  .face .side-b p { color: var(--text); }
-
-  /* ---------- Cuaderno ---------- */
-  .notes { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 56px; }
-  .lead .photo {
-    aspect-ratio: 16 / 10;
-    margin-bottom: 24px;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    overflow: hidden;
-    transition: border-color 280ms ease;
-  }
-  .lead:hover .photo { border-color: color-mix(in srgb, var(--red) 30%, var(--line)); }
-  .lead .photo img {
-    position: absolute;
-    inset: 0;
-    object-position: 50% 0;
-    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), filter 280ms ease;
-  }
-  .lead:hover .photo img { transform: scale(1.02); }
-  .lead h3 { margin: 0 0 14px; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 800; color: var(--ink); }
-  .lead h3 a, .mini h4 a { text-decoration: none; transition: color 200ms ease; }
-  .lead h3 a:hover { color: var(--red-text); }
-  .mini h4 a:hover { color: var(--red-text); }
-  .meta { font-family: 'Schibsted Grotesk', sans-serif; font-size: 14px; color: var(--muted); margin: 0 0 12px; }
-  .lead p.dek { margin: 0; font-size: clamp(17px, 1.7vw, 19px); line-height: 1.5; }
-  .mini {
-    display: grid;
-    grid-template-columns: 130px minmax(0, 1fr);
-    gap: 20px;
-    padding: 0 0 28px;
-    margin-bottom: 28px;
-    border-bottom: 1px solid var(--line);
-    transition: border-color 240ms ease;
-  }
-  .mini:hover { border-color: color-mix(in srgb, var(--red) 20%, var(--line)); }
-  .mini:last-child { border-bottom: 0; }
-  .mini .photo {
-    aspect-ratio: 1;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    transition: border-color 280ms ease, transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .mini:hover .photo {
-    border-color: color-mix(in srgb, var(--red) 25%, var(--line));
-    transform: translateY(-2px);
-  }
-  .mini .photo img { transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1); }
-  .mini:hover .photo img { transform: scale(1.05); }
-  .mini .photo .hint { font-size: 12px; padding: 8px; }
-  .mini h4 { margin: 0 0 8px; font-size: clamp(20px, 2vw, 22px); line-height: 1.25; font-weight: 800; color: var(--ink); letter-spacing: -0.015em; }
-  .more { margin: 48px 0 0; }
-  .more a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--red);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
-    transition: color 200ms ease, text-decoration-color 200ms ease;
-  }
-  .more a:hover { color: var(--red-text); text-decoration-color: var(--red-text); }
-
-  /* ---------- Equipo con foto ---------- */
-  .founder { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
-  .founder .photo { aspect-ratio: 4 / 5; }
-  .founder .who { font-family: 'Schibsted Grotesk', sans-serif; font-size: 15px; color: var(--muted); margin: 14px 0 0; }
-  .founder .who b { color: var(--ink); }
-  .founder p { margin: 0 0 18px; }
-
-  .shot { box-shadow: 0 30px 60px -30px rgba(20, 32, 58, .35); border: 1px solid var(--line); }
-
-
-  .founder-quote { margin: 32px 0 0; padding: 22px 0 0; border-top: 2px solid var(--ink); }
-  .founder-quote p { margin: 0 0 12px; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 500; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.3; letter-spacing: -0.015em; color: var(--ink); }
-  .founder-quote footer { border: 0; padding: 0; font-family: 'Schibsted Grotesk', sans-serif; font-size: 15px; color: var(--muted); }
-  .founder-quote footer b { color: var(--ink); }
-
-
-  @media (max-width: 960px) {
-    .hero-grid, .head, .team-text, .tool, .contact, .notes, .founder, .support { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-    .support { gap: 48px; }
-    .srow { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .founder .photo { max-width: 360px; }
-    .ledger-head { display: none; }
-    .row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .row .tag { display: block; font-family: 'Schibsted Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 6px; }
-    .row .after-wrap .tag { color: var(--ink); }
-  }
-  @media (max-width: 640px) {
-    body { font-size: 15px; }
-    .wrap { padding: 0 20px; }
-    .bar .wrap { height: 60px; }
-    .hero { padding: 24px 0 64px; }
-    .hero .mark { margin-bottom: 36px; }
-    .hero p { font-size: 18px; }
-    section.block { padding: 64px 0; }
-    .head { margin-bottom: 36px; }
-    .steps { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-    .step:not(:last-child)::after { display: none; }
-    .agents li, .roles li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-    .two { grid-template-columns: minmax(0, 1fr); }
-    .mini { grid-template-columns: 88px minmax(0, 1fr); }
-    form { padding: 20px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .hero .mark .k { animation: none; transform: scaleX(-1); }
-    .reveal::after { display: none; }
-    .face > div { transition: none; }
-    .lens .dot { transition: none; }
-    body, .bar, .bar .mark, .btn { transition: none; }
-    .btn:hover { transform: none; }
-  }
-
-  /* ---------- Movimiento: curvas propias, respuesta al pulsar, hover solo con ratón ---------- */
-  :root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); }
-  .btn, .nav-cta, .lens, .menu-btn, .lang button, .theme {
-    transition: transform 160ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 200ms ease;
-  }
-  nav a, .link, .other a, .more a, .mail, .lead h3 a, .mini h4 a, footer a {
-    transition: color 150ms ease, text-decoration-color 150ms ease;
-  }
-  input, select, textarea { transition: border-color 150ms ease, box-shadow 150ms ease; }
-  .btn:hover { transform: none; }
-  @media (hover: hover) and (pointer: fine) {
-    .btn:hover { transform: translateY(-1px); }
-  }
-  .btn:active, .nav-cta:active, .lens:active, .menu-btn:active, .lang button:active, .theme:active { transform: scale(0.97); }
-  .btn[disabled] { transform: none; }
-  .bar .mark { transition: opacity 200ms var(--ease-out); }
-  .hero .mark .k { animation: flip 900ms var(--ease-in-out) 400ms both; }
-  .lens .dot { transition: transform 500ms var(--ease-in-out); }
-  .face > div { transition: transform 500ms var(--ease-in-out), opacity 300ms ease; transition-delay: calc(var(--i) * 50ms); }
-  .reveal::after { transition: transform 900ms var(--ease-out); }
-  @keyframes rise { from { opacity: 0; transform: translateY(-6px); } }
-  @keyframes fadeOnly { from { opacity: 0; } }
-  .err:not(:empty), .status:not(:empty) { animation: rise 200ms var(--ease-out); }
-  @media (max-width: 960px) {
-    .bar.open .menu { animation: rise 180ms var(--ease-out); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .btn:hover, .btn:active, .nav-cta:active, .lens:active, .menu-btn:active, .lang button:active, .theme:active { transform: none; }
-    .bar.open .menu, .err:not(:empty), .status:not(:empty) { animation: fadeOnly 150ms ease; }
-    .face > div { transition: opacity 200ms ease !important; transition-delay: 0s !important; }
-    .face .side-a, .face .side-b, .flipped .face .side-a, .flipped .face .side-b { transform: none !important; }
-    .hero .mark .k { animation: none; transform: scaleX(-1); }
-    .tool-card:hover, .mini:hover .photo { transform: none; }
-    .tool-card-img img, .lead .photo img, .mini .photo img { transition: none; }
-    .lead .photo, .mini .photo, .mini { transition: border-color 200ms ease; }
-    .lens .dot { transition: none; }
-  }
-</style>
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
+<a class="skip" href="#inicio"><span data-l="es">Saltar al contenido</span><span data-l="en">Skip to content</span></a>
 
+<!-- 1. Barra superior -->
 <header class="bar" id="bar">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Aneker" tabindex="-1" id="miniMark">ane<span class="k">k</span>er</a>
-    <div class="bar-right">
-    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
-      <svg class="i-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      <span data-l="es">Menú</span><span data-l="en">Menu</span>
-    </button>
+    <a class="logo" href="#inicio" aria-label="Aneker">ane<span class="k">k</span>er</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><span data-when="closed"><span data-l="es">Menú</span><span data-l="en">Menu</span></span><span data-when="open" hidden><span data-l="es">Cerrar</span><span data-l="en">Close</span></span></button>
     <div class="menu" id="menu">
-    <nav class="main" aria-label="Principal">
-      <a href="#servicios"><span data-l="es">Servicios</span><span data-l="en">Services</span></a>
-      <a href="#metodo"><span data-l="es">Cómo trabajamos</span><span data-l="en">How we work</span></a>
-      <a href="#equipo"><span data-l="es">Equipo</span><span data-l="en">Team</span></a>
-      <a href="#cuaderno"><span data-l="es">Cuaderno</span><span data-l="en">Notebook</span></a>
-      <a href="#herramientas"><span data-l="es">Herramientas</span><span data-l="en">Tools</span></a>
-    </nav>
-    <a class="nav-cta" href="#contacto"><span data-l="es">Contacto</span><span data-l="en">Contact</span></a>
-    <div class="tools">
-      <div class="lang" role="group" aria-label="Idioma / Language">
-        <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
-        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      <nav aria-label="Principal" data-label-es="Principal" data-label-en="Main">
+        <a href="#servicios"><span data-l="es">Servicios</span><span data-l="en">Services</span></a>
+        <a href="#metodo"><span data-l="es">Cómo trabajamos</span><span data-l="en">How we work</span></a>
+        <a href="#planes"><span data-l="es">Planes</span><span data-l="en">Plans</span></a>
+        <a href="#cuaderno"><span data-l="es">Cuaderno</span><span data-l="en">Notebook</span></a>
+        <a href="#herramientas"><span data-l="es">Herramientas</span><span data-l="en">Tools</span></a>
+      </nav>
+      <div class="end">
+        <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-set-lang="es" aria-pressed="true">ES</button><span aria-hidden="true">/</span><button type="button" data-set-lang="en" aria-pressed="false">EN</button></div>
+        <button type="button" class="theme" id="themeBtn" aria-label="Cambiar a modo oscuro"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></button>
+        <a class="btn" href="#contacto"><span data-l="es">Hablemos</span><span data-l="en">Let’s talk</span></a>
       </div>
-      <button type="button" class="theme" id="themeBtn" aria-label="Cambiar a modo oscuro">
-        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
-        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-      </button>
-    </div>
-    </div>
     </div>
   </div>
 </header>
 
 <main>
-
-  <!-- Portada -->
-  <section class="hero" id="top">
-    <div class="wrap">
-      <p class="mark" id="bigMark" aria-label="Aneker">ane<span class="k">k</span>er</p>
-      <h1>
-        <span data-l="es">Otra mirada.<br>Mejores resultados.</span>
-        <span data-l="en">A different view.<br>Better results.</span>
-      </h1>
-      <p data-l="es">Ayudamos a las empresas a darle la vuelta a sus procesos: menos papel, menos fricción y más decisiones con criterio. Gestión documental, automatización e inteligencia artificial aplicadas con los pies en el suelo.</p>
-      <p data-l="en">We help companies turn their processes around: less paper, less friction and better-informed decisions. Document management, automation and artificial intelligence, applied with both feet on the ground.</p>
-      <div class="actions">
-        <a class="btn" href="#contacto"><span data-l="es">Hablemos</span><span data-l="en">Let's talk</span></a>
-        <a class="link" href="#servicios"><span data-l="es">Ver servicios</span><span data-l="en">See services</span></a>
-      </div>
+  <!-- Hero -->
+  <section class="hero" id="inicio"><div class="wrap">
+    <p class="avail"><span data-l="es">Otra mirada. Mejores resultados.</span><span data-l="en">A different view. Better results.</span></p>
+    <h1><span data-l="es">Primero ordenamos tus procesos. <span class="g">Después los automatizamos.</span></span><span data-l="en">First we tidy up your processes. <span class="g">Then we automate them.</span></span></h1>
+    <p class="lead" data-l="es">Consultoría de procesos, gestión documental e IA aplicada. Más de 35 años de experiencia y un solo interlocutor, de la primera llamada a la última reunión.</p><p class="lead" data-l="en">Process consulting, document management and applied AI. More than 35 years of experience and one point of contact, from the first call to the last meeting.</p>
+    <div class="acts"><a class="btn" href="#escribenos"><span data-l="es">Hablemos</span><span data-l="en">Let’s talk</span></a><a class="btn alt" href="#metodo"><span data-l="es">Cómo trabajamos</span><span data-l="en">How we work</span></a></div>
+    <div class="chart">
+      <p class="top" aria-hidden="true"><span data-l="es">Resultados</span><span data-l="en">Results</span></p>
+      <div class="bars" role="img" aria-label="Gráfico ilustrativo: los resultados crecen a lo largo del proyecto" data-label-es="Gráfico ilustrativo: los resultados crecen a lo largo del proyecto" data-label-en="Illustrative chart: results grow over the course of the project"><i class=lo style="--h:4.0%;--i:0"></i><i class=lo style="--h:4.2%;--i:1"></i><i class=lo style="--h:4.3%;--i:2"></i><i class=lo style="--h:4.5%;--i:3"></i><i class=lo style="--h:4.6%;--i:4"></i><i class=lo style="--h:4.8%;--i:5"></i><i class=lo style="--h:4.9%;--i:6"></i><i class=lo style="--h:5.1%;--i:7"></i><i class=lo style="--h:5.3%;--i:8"></i><i class=lo style="--h:5.4%;--i:9"></i><i class=lo style="--h:5.6%;--i:10"></i><i class=lo style="--h:5.7%;--i:11"></i><i class=lo style="--h:5.9%;--i:12"></i><i class=lo style="--h:6.0%;--i:13"></i><i class=lo style="--h:6.2%;--i:14"></i><i class=lo style="--h:6.4%;--i:15"></i><i class=lo style="--h:6.5%;--i:16"></i><i class=lo style="--h:6.7%;--i:17"></i><i class=lo style="--h:6.8%;--i:18"></i><i class=lo style="--h:7.0%;--i:19"></i><i class=lo style="--h:7.2%;--i:20"></i><i class=lo style="--h:7.3%;--i:21"></i><i class=lo style="--h:7.5%;--i:22"></i><i class=lo style="--h:7.6%;--i:23"></i><i class=lo style="--h:7.8%;--i:24"></i><i class=lo style="--h:7.9%;--i:25"></i><i class=lo style="--h:8.1%;--i:26"></i><i style="--h:8.0%;--i:27"></i><i style="--h:8.4%;--i:28"></i><i style="--h:9.2%;--i:29"></i><i style="--h:10.2%;--i:30"></i><i style="--h:11.4%;--i:31"></i><i style="--h:12.8%;--i:32"></i><i style="--h:14.3%;--i:33"></i><i style="--h:15.9%;--i:34"></i><i style="--h:17.6%;--i:35"></i><i style="--h:19.5%;--i:36"></i><i style="--h:21.5%;--i:37"></i><i style="--h:23.5%;--i:38"></i><i style="--h:25.7%;--i:39"></i><i style="--h:28.0%;--i:40"></i><i style="--h:30.3%;--i:41"></i><i style="--h:32.7%;--i:42"></i><i style="--h:35.3%;--i:43"></i><i style="--h:37.9%;--i:44"></i><i style="--h:40.5%;--i:45"></i><i style="--h:43.3%;--i:46"></i><i style="--h:46.1%;--i:47"></i><i style="--h:49.0%;--i:48"></i><i style="--h:52.0%;--i:49"></i><i style="--h:55.0%;--i:50"></i><i style="--h:58.1%;--i:51"></i><i style="--h:61.2%;--i:52"></i><i style="--h:64.5%;--i:53"></i><i style="--h:67.8%;--i:54"></i><i style="--h:71.1%;--i:55"></i><i style="--h:74.5%;--i:56"></i><i style="--h:78.0%;--i:57"></i><i style="--h:81.5%;--i:58"></i><i style="--h:85.1%;--i:59"></i><i style="--h:88.7%;--i:60"></i><i style="--h:92.4%;--i:61"></i><i style="--h:96.2%;--i:62"></i><i style="--h:100.0%;--i:63"></i></div>
+      <ol class="phases"><li style="--n:0"><span class="ln"><span class="seg"></span></span><span data-l="es">Entender</span><span data-l="en">Understand</span></li><li style="--n:1"><span class="ln"><span class="seg"></span></span><span data-l="es">Ordenar</span><span data-l="en">Tidy up</span></li><li style="--n:2"><span class="ln"><span class="seg"></span></span><span data-l="es">Darle la vuelta</span><span data-l="en">Turn it around</span></li><li style="--n:3"><span class="ln"><span class="seg"></span></span><span data-l="es">Que funcione</span><span data-l="en">Make it work</span></li></ol>
     </div>
+  </div></section>
+
+  <!-- Presentación -->
+  <section class="sec wrap" id="presentacion">
+    <p class="say" data-l="es"><span class="ink">Aneker es consultoría con más de 35 años implantando soluciones en empresas.</span> <span class="ink">No quieres automatizar un caos,</span> <span class="ink">así que primero ordenamos, después automatizamos</span> <span class="ink">y nos quedamos hasta que funciona.</span></p>
+    <p class="say" data-l="en"><span class="ink">Aneker is a consultancy with more than 35 years implementing solutions in companies.</span> <span class="ink">You don’t want to automate chaos,</span> <span class="ink">so first we tidy up, then we automate</span> <span class="ink">and we stay until it works.</span></p>
+    <figure class="flip rv">
+      <figcaption><span data-l="es">Un ejemplo: la factura de un proveedor</span><span data-l="en">An example: a supplier invoice</span></figcaption>
+      <div class="pane old"><h2><span data-l="es">Como siempre</span><span data-l="en">The usual way</span></h2><ul><li style="--n:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-l="es">factura_final_v3.pdf</span><span data-l="en">invoice_final_v3.pdf</span></li><li style="--n:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.500l8 6 8-6"/></svg><span data-l="es">En el correo de alguien</span><span data-l="en">In someone’s inbox</span></li><li style="--n:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-l="es">Papel en una bandeja</span><span data-l="en">Paper in a tray</span></li><li style="--n:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="2"/><rect x="14" y="14" width="7" height="6" rx="2"/><path d="M10 7h4.5a3 3 0 0 1 3 3v4"/></svg><span data-l="es">Carpeta compartida</span><span data-l="en">Shared folder</span></li><li style="--n:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><span data-l="es">Hoja de cálculo de seguimiento</span><span data-l="en">Tracking spreadsheet</span></li></ul></div>
+      <div class="pane new"><h2><span data-l="es">Con otra mirada</span><span data-l="en">With a different view</span></h2><ol><li style="--n:0"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b><span data-l="es">Entra la factura</span><span data-l="en">The invoice arrives</span></b><small><span data-l="es">Por correo, portal o escáner</span><span data-l="en">By email, portal or scanner</span></small></div></li><li style="--n:1"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b><span data-l="es">El agente la lee</span><span data-l="en">The agent reads it</span></b><small><span data-l="es">Proveedor, fecha e importes</span><span data-l="en">Supplier, date and amounts</span></small></div></li><li style="--n:2"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b><span data-l="es">Una persona resuelve las dudas</span><span data-l="en">A person settles any doubts</span></b><small><span data-l="es">Solo las que lo necesitan</span><span data-l="en">Only those that need it</span></small></div></li><li style="--n:3"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b><span data-l="es">Queda en el ERP y en el archivo</span><span data-l="en">It lands in the ERP and the archive</span></b><small><span data-l="es">Localizable por lo que es</span><span data-l="en">Easy to find by what it is</span></small></div></li></ol></div>
+    </figure>
   </section>
 
   <!-- Servicios -->
-  <section class="block" id="servicios" data-view="a">
-    <div class="wrap">
-      <div class="head">
-        <h2><span data-l="es">Lo que hacemos, contado sin rodeos.</span><span data-l="en">What we do, in plain words.</span></h2>
-        <div>
-          <p data-l="es">Desde un diagnóstico rápido hasta un proyecto completo de principio a fin. Cada servicio se adapta al tamaño y al momento de tu organización. Pulsa el botón para ver el punto de partida que solemos encontrar.</p>
-          <p data-l="en">From a quick assessment to a complete end-to-end project. Every service adapts to the size and stage of your organisation. Press the button to see the starting point we usually find.</p>
-          <button type="button" class="lens" id="lensBtn" aria-pressed="false" aria-controls="lensRows"><span class="dot" aria-hidden="true">k</span><span class="lbl-a"><span data-l="es">Míralo con otra mirada</span><span data-l="en">See it from the other side</span></span><span class="lbl-b" hidden><span data-l="es">Volver a lo que hacemos</span><span data-l="en">Back to what we do</span></span></button>
-        </div>
-      </div>
-
-      <div class="rows" id="lensRows">
-        <div class="srow">
-          <h3><span data-l="es">Consultoría de procesos</span><span data-l="en">Process consulting</span></h3>
-          <div class="face" style="--i:0">
-            <div class="side-a"><p data-l="es">Analizamos cómo trabaja hoy tu equipo, detectamos dónde se pierde el tiempo y rediseñamos el proceso para que fluya en digital.</p><p data-l="en">We look at how your team works today, find where time gets lost and redesign the process so it flows digitally.</p></div>
-            <div class="side-b"><small><span data-l="es">Lo que solemos encontrar</span><span data-l="en">What we usually find</span></small><p data-l="es">Tareas que dependen de una sola persona, hojas de cálculo que nadie entiende y pasos que se repiten.</p><p data-l="en">Tasks that depend on one person, spreadsheets nobody understands and steps that get repeated.</p></div>
-          </div>
-        </div>
-        <div class="srow">
-          <h3><span data-l="es">Gestión documental</span><span data-l="en">Document management</span></h3>
-          <div class="face" style="--i:1">
-            <div class="side-a"><p data-l="es">Implantación, migraciones e integraciones con ERP y otros sistemas. Captura, archivo, flujos de aprobación y cumplimiento normativo.</p><p data-l="en">Implementation, migrations and integrations with ERP and other systems. Capture, archiving, approval workflows and compliance.</p></div>
-            <div class="side-b"><small><span data-l="es">Lo que solemos encontrar</span><span data-l="en">What we usually find</span></small><p data-l="es">Documentos repartidos entre papel, carpetas compartidas y el correo de cada uno.</p><p data-l="en">Documents scattered across paper, shared folders and everyone's inbox.</p></div>
-          </div>
-        </div>
-        <div class="srow">
-          <h3><span data-l="es">IA aplicada</span><span data-l="en">Applied AI</span></h3>
-          <div class="face" style="--i:2">
-            <div class="side-a"><p data-l="es">Agentes y automatizaciones que leen, clasifican y extraen información de tus documentos. IA útil, medible y bajo control.</p><p data-l="en">Agents and automations that read, classify and extract information from your documents. Useful, measurable AI that stays under control.</p></div>
-            <div class="side-b"><small><span data-l="es">Lo que solemos encontrar</span><span data-l="en">What we usually find</span></small><p data-l="es">Personas copiando a mano datos de facturas, pedidos y contratos.</p><p data-l="en">People copying data from invoices, orders and contracts by hand.</p></div>
-          </div>
-        </div>
-        <div class="srow">
-          <h3><span data-l="es">Consultoría TIC avanzada</span><span data-l="en">Advanced IT consulting</span></h3>
-          <div class="face" style="--i:3">
-            <div class="side-a"><p data-l="es">Arquitectura de soluciones, nube, seguridad e integración de sistemas. Una segunda opinión experta antes de las decisiones importantes.</p><p data-l="en">Solution architecture, cloud, security and systems integration. An expert second opinion before the big decisions.</p></div>
-            <div class="side-b"><small><span data-l="es">Lo que solemos encontrar</span><span data-l="en">What we usually find</span></small><p data-l="es">Decisiones de arquitectura, nube o seguridad tomadas con prisa y sin una segunda opinión.</p><p data-l="en">Architecture, cloud or security decisions made in a hurry, without a second opinion.</p></div>
-          </div>
-        </div>
-        <div class="srow">
-          <h3><span data-l="es">Formación y mentoring</span><span data-l="en">Training and mentoring</span></h3>
-          <div class="face" style="--i:4">
-            <div class="side-a"><p data-l="es">Talleres prácticos y acompañamiento a equipos técnicos y de negocio, para que el conocimiento se quede en casa cuando el proyecto termina.</p><p data-l="en">Hands-on workshops and coaching for technical and business teams, so the knowledge stays in-house once the project ends.</p></div>
-            <div class="side-b"><small><span data-l="es">Lo que solemos encontrar</span><span data-l="en">What we usually find</span></small><p data-l="es">Conocimiento que desaparece cuando termina el proyecto o se marcha el proveedor.</p><p data-l="en">Knowledge that disappears when the project ends or the supplier leaves.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section class="sec wrap" id="servicios">
+    <div class="head rv"><h2 class="h2"><span data-l="es">Cinco formas de ayudarte</span><span data-l="en">Five ways to help you</span></h2><p class="sub" data-l="es">Desde un diagnóstico rápido hasta un proyecto completo, según el momento de tu empresa.</p><p class="sub" data-l="en">From a quick assessment to a full project, depending on where your company is.</p></div>
+    <ul class="servs">
+      <li class="rv"><a href="#escribenos" data-topic="1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="2"/><rect x="14" y="14" width="7" height="6" rx="2"/><path d="M10 7h4.5a3 3 0 0 1 3 3v4"/></svg></span><h3><span data-l="es">Consultoría de procesos</span><span data-l="en">Process consulting</span></h3><p data-l="es">Analizamos cómo trabaja hoy tu equipo, detectamos dónde se pierde el tiempo y rediseñamos el proceso para que fluya en digital.</p><p data-l="en">We look at how your team works today, find where time gets lost and redesign the process to flow digitally.</p><div class="find"><b><span data-l="es">Lo que solemos encontrar</span><span data-l="en">What we usually find</span></b><p data-l="es">Tareas que dependen de una sola persona, hojas de cálculo que nadie entiende y pasos que se repiten.</p><p data-l="en">Tasks that depend on one person, spreadsheets nobody understands and repeated steps.</p></div><span class="more"><span data-l="es">Cuéntanos tu caso</span><span data-l="en">Tell us about yours</span> <span aria-hidden="true">→</span></span></a></li>
+      <li class="rv"><a href="#escribenos" data-topic="2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><h3><span data-l="es">Gestión documental</span><span data-l="en">Document management</span></h3><p data-l="es">Implantación, migraciones e integraciones con ERP y otros sistemas. Captura, archivo, flujos de aprobación y cumplimiento normativo.</p><p data-l="en">Implementation, migrations and integrations with ERP and other systems. Capture, archiving, approval workflows and compliance.</p><div class="find"><b><span data-l="es">Lo que solemos encontrar</span><span data-l="en">What we usually find</span></b><p data-l="es">Documentos repartidos entre papel, carpetas compartidas y el correo de cada uno.</p><p data-l="en">Documents scattered across paper, shared folders and everyone’s email.</p></div><span class="more"><span data-l="es">Cuéntanos tu caso</span><span data-l="en">Tell us about yours</span> <span aria-hidden="true">→</span></span></a></li>
+      <li class="rv"><a href="#escribenos" data-topic="3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 16.5v4M16.5 18.5h4"/></svg></span><h3><span data-l="es">IA aplicada</span><span data-l="en">Applied AI</span></h3><p data-l="es">Agentes y automatizaciones que leen, clasifican y extraen información de tus documentos. IA útil, medible y bajo control.</p><p data-l="en">Agents and automations that read, classify and extract information from your documents. Useful, measurable AI, under control.</p><div class="find"><b><span data-l="es">Lo que solemos encontrar</span><span data-l="en">What we usually find</span></b><p data-l="es">Personas copiando a mano datos de facturas, pedidos y contratos.</p><p data-l="en">People copying data by hand from invoices, orders and contracts.</p></div><span class="more"><span data-l="es">Cuéntanos tu caso</span><span data-l="en">Tell us about yours</span> <span aria-hidden="true">→</span></span></a></li>
+      <li class="rv"><a href="#escribenos" data-topic="4"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.4-9 6 6 0 0 1 11.5 1.6 3.8 3.8 0 0 1-.6 7.4z"/></svg></span><h3><span data-l="es">Consultoría TIC avanzada</span><span data-l="en">Advanced IT consulting</span></h3><p data-l="es">Arquitectura de soluciones, nube, seguridad e integración de sistemas.</p><p data-l="en">Solution architecture, cloud, security and systems integration.</p><div class="find"><b><span data-l="es">Lo que solemos encontrar</span><span data-l="en">What we usually find</span></b><p data-l="es">Decisiones importantes tomadas con prisa y sin una segunda opinión.</p><p data-l="en">Major decisions made in a hurry and without a second opinion.</p></div><span class="more"><span data-l="es">Cuéntanos tu caso</span><span data-l="en">Tell us about yours</span> <span aria-hidden="true">→</span></span></a></li>
+      <li class="rv"><a href="#escribenos" data-topic="5"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.4a3.5 3.5 0 0 1 0 6.2M18 14.6a6.5 6.5 0 0 1 3.5 5.4"/></svg></span><h3><span data-l="es">Formación y mentoring</span><span data-l="en">Training and mentoring</span></h3><p data-l="es">Talleres prácticos y acompañamiento para que el conocimiento se quede en casa.</p><p data-l="en">Hands-on workshops and coaching so the knowledge stays in-house.</p><div class="find"><b><span data-l="es">Lo que solemos encontrar</span><span data-l="en">What we usually find</span></b><p data-l="es">Conocimiento que desaparece cuando se marcha el proveedor.</p><p data-l="en">Knowledge that disappears when the supplier leaves.</p></div><span class="more"><span data-l="es">Cuéntanos tu caso</span><span data-l="en">Tell us about yours</span> <span aria-hidden="true">→</span></span></a></li>
+    </ul>
   </section>
 
   <!-- Método -->
-  <section class="block" id="metodo">
-    <div class="wrap">
-      <div class="head">
-        <h2><span data-l="es">Tres pasos para darle la vuelta.</span><span data-l="en">Three steps to turn it around.</span></h2>
-        <p data-l="es">Ni teoría infinita ni tecnología por la tecnología. Primero entender, después cambiar y, al final, comprobar que funciona.</p>
-        <p data-l="en">No endless theory, no technology for its own sake. Understand first, then change, and finally check that it works.</p>
-      </div>
-      <ol class="steps" style="list-style:none;margin:0;padding:0">
-        <li class="step">
-          <h3><span data-l="es">Entender</span><span data-l="en">Understand</span></h3>
-          <p data-l="es">Escuchamos, mapeamos el proceso real (no el del manual) y medimos dónde duele.</p>
-          <p data-l="en">We listen, map the real process (not the one in the manual) and measure where it hurts.</p>
-        </li>
-        <li class="step">
-          <h3><span data-l="es">Darle la vuelta</span><span data-l="en">Turn it around</span></h3>
-          <p data-l="es">Rediseñamos el proceso y elegimos la tecnología justa, con una estimación clara de esfuerzo y coste.</p>
-          <p data-l="en">We redesign the process and pick just the right technology, with a clear estimate of effort and cost.</p>
-        </li>
-        <li class="step">
-          <h3><span data-l="es">Poner en marcha</span><span data-l="en">Make it run</span></h3>
-          <p data-l="es">Implantamos, formamos al equipo y medimos resultados. El proyecto termina cuando funciona, no cuando se entrega.</p>
-          <p data-l="en">We implement, train the team and measure results. The project ends when it works, not when it's delivered.</p>
-        </li>
-      </ol>
+  <section class="sec tint" id="metodo"><div class="wrap">
+    <div class="head rv"><h2 class="h2"><span data-l="es">Cómo trabajamos</span><span data-l="en">How we work</span></h2><p class="sub" data-l="es">Cuatro etapas. En cada una sabes qué hacemos, qué necesitamos de ti y qué te llevas.</p><p class="sub" data-l="en">Four stages. In each one you know what we do, what we need from you and what you get.</p></div>
+    <ol class="steps">
+      <li class="rv"><div class="st"><span class="num" aria-hidden="true">1</span><h3><span data-l="es">Entender</span><span data-l="en">Understand</span></h3><p data-l="es">Escuchamos, mapeamos el proceso real (no el del manual) y medimos dónde duele.</p><p data-l="en">We listen, map the real process (not the one in the manual) and measure where it hurts.</p></div>
+        <div class="do"><h4><span data-l="es">Qué hacemos</span><span data-l="en">What we do</span></h4><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Entrevistas con quienes hacen el trabajo</span><span data-l="en">Interviews with the people who do the work</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Revisión de documentos y sistemas</span><span data-l="en">Review of documents and systems</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Medición de tiempos, repeticiones y esperas</span><span data-l="en">Measuring time, repetition and waiting</span></span></li></ul></div>
+        <div><h4><span data-l="es">Qué necesitamos de ti</span><span data-l="en">What we need from you</span></h4><p data-l="es">Unas horas de las personas que conocen el proceso y algunos documentos reales.</p><p data-l="en">A few hours from the people who know the process, and some real documents.</p></div>
+        <div class="get"><h4><span data-l="es">Qué te llevas</span><span data-l="en">What you get</span></h4><p data-l="es">El mapa del proceso tal como es hoy y una lista priorizada de mejoras.</p><p data-l="en">A map of the process as it is today and a prioritised list of improvements.</p></div></li>
+      <li class="rv"><div class="st"><span class="num" aria-hidden="true">2</span><h3><span data-l="es">Ordenar</span><span data-l="en">Tidy up</span></h3><p data-l="es">Simplificamos antes de automatizar. La respuesta más sencilla suele ser la correcta.</p><p data-l="en">We simplify before we automate. The simplest answer is usually the right one.</p></div>
+        <div class="do"><h4><span data-l="es">Qué hacemos</span><span data-l="en">What we do</span></h4><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Quitamos los pasos que sobran</span><span data-l="en">We remove the steps that aren’t needed</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Fijamos reglas, responsables y dónde vive cada documento</span><span data-l="en">We set rules, owners and where each document lives</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Elegimos la tecnología justa</span><span data-l="en">We choose just the right technology</span></span></li></ul></div>
+        <div><h4><span data-l="es">Qué necesitamos de ti</span><span data-l="en">What we need from you</span></h4><p data-l="es">Decidir con nosotros qué se queda, qué cambia y qué sobra.</p><p data-l="en">Deciding with us what stays, what changes and what goes.</p></div>
+        <div class="get"><h4><span data-l="es">Qué te llevas</span><span data-l="en">What you get</span></h4><p data-l="es">El proceso nuevo por escrito, con una estimación clara de esfuerzo y coste.</p><p data-l="en">The new process in writing, with a clear estimate of effort and cost.</p></div></li>
+      <li class="rv"><div class="st"><span class="num" aria-hidden="true">3</span><h3><span data-l="es">Darle la vuelta</span><span data-l="en">Turn it around</span></h3><p data-l="es">Implantamos la solución, la integramos con tus sistemas y formamos a tu gente.</p><p data-l="en">We implement the solution, integrate it with your systems and train your people.</p></div>
+        <div class="do"><h4><span data-l="es">Qué hacemos</span><span data-l="en">What we do</span></h4><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Configuración e integración con tu ERP</span><span data-l="en">Set-up and integration with your ERP</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Pruebas con casos reales, no con ejemplos perfectos</span><span data-l="en">Testing with real cases, not perfect examples</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Formación a cada equipo en su tarea</span><span data-l="en">Training each team on its own tasks</span></span></li></ul></div>
+        <div><h4><span data-l="es">Qué necesitamos de ti</span><span data-l="en">What we need from you</span></h4><p data-l="es">Acceso a los sistemas y un grupo pequeño que pruebe con su trabajo diario.</p><p data-l="en">Access to your systems and a small group to test it on their daily work.</p></div>
+        <div class="get"><h4><span data-l="es">Qué te llevas</span><span data-l="en">What you get</span></h4><p data-l="es">La solución en marcha y un equipo que sabe usarla.</p><p data-l="en">The solution up and running, and a team that knows how to use it.</p></div></li>
+      <li class="rv"><div class="st"><span class="num" aria-hidden="true">4</span><h3><span data-l="es">Que funcione</span><span data-l="en">Make it work</span></h3><p data-l="es">El proyecto termina cuando funciona, no cuando se entrega.</p><p data-l="en">The project ends when it works, not when it is delivered.</p></div>
+        <div class="do"><h4><span data-l="es">Qué hacemos</span><span data-l="en">What we do</span></h4><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Seguimiento tras la puesta en marcha</span><span data-l="en">Follow-up after go-live</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Ajustes con lo que aparece en el día a día</span><span data-l="en">Adjustments based on day-to-day use</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Comparación con el punto de partida</span><span data-l="en">Comparison with the starting point</span></span></li></ul></div>
+        <div><h4><span data-l="es">Qué necesitamos de ti</span><span data-l="en">What we need from you</span></h4><p data-l="es">Contarnos qué va bien y qué no, sin adornos.</p><p data-l="en">Telling us plainly what is working and what isn’t.</p></div>
+        <div class="get"><h4><span data-l="es">Qué te llevas</span><span data-l="en">What you get</span></h4><p data-l="es">Resultados medidos y documentación para seguir por vuestra cuenta.</p><p data-l="en">Measured results and documentation so you can carry on by yourselves.</p></div></li>
+    </ol>
+    <h3 class="h3 rv"><span data-l="es">Lo que no cambia en ningún proyecto</span><span data-l="en">What stays the same in every project</span></h3>
+    <ul class="princ"><li class="rv"><h4><span data-l="es">Un solo interlocutor</span><span data-l="en">One point of contact</span></h4><p data-l="es">Hablas siempre con la misma persona, aunque intervengan varios especialistas.</p><p data-l="en">You always talk to the same person, even when several specialists are involved.</p></li><li class="rv"><h4><span data-l="es">Por escrito antes de empezar</span><span data-l="en">In writing before we start</span></h4><p data-l="es">Alcance, esfuerzo y coste acordados. Si algo cambia, se habla antes de hacerlo.</p><p data-l="en">Scope, effort and cost agreed. If something changes, we discuss it before doing it.</p></li><li class="rv"><h4><span data-l="es">La IA ayuda, las personas deciden</span><span data-l="en">AI helps, people decide</span></h4><p data-l="es">Nuestros agentes hacen lo repetitivo. Una persona revisa, decide y responde.</p><p data-l="en">Our agents do the repetitive work. A person reviews, decides and answers.</p></li><li class="rv"><h4><span data-l="es">La tecnología justa</span><span data-l="en">Just enough technology</span></h4><p data-l="es">Si una regla clara resuelve el problema, no te propondremos un sistema nuevo.</p><p data-l="en">If a clear rule solves the problem, we won’t suggest a new system.</p></li></ul>
+  </div></section>
+
+  <!-- Planes -->
+  <section class="sec wrap" id="planes">
+    <div class="head rv"><h2 class="h2"><span data-l="es">Tres formas de trabajar con nosotros</span><span data-l="en">Three ways to work with us</span></h2><p class="sub" data-l="es">Elige por dónde empezar. Te damos alcance y presupuesto por escrito antes de hacer nada.</p><p class="sub" data-l="en">Choose where to start. You get scope and budget in writing before we do anything.</p></div>
+    <div class="plans">
+      <article class="plan rv"><h3><span data-l="es">Diagnóstico</span><span data-l="en">Assessment</span></h3><p class="lead" data-l="es">Dos semanas para saber qué arreglar primero.</p><p class="lead" data-l="en">Two weeks to find out what to fix first.</p><p class="dur"><span data-l="es">Duración</span><span data-l="en">Duration</span>: <b><span data-l="es">Dos semanas</span><span data-l="en">Two weeks</span></b></p>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Entrevistas con las personas clave</span><span data-l="en">Interviews with the key people</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Mapa del proceso tal como es hoy</span><span data-l="en">Map of the process as it is today</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Revisión de documentos y sistemas</span><span data-l="en">Review of documents and systems</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Lista priorizada de mejoras</span><span data-l="en">Prioritised list of improvements</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Una sesión para acordar los siguientes pasos</span><span data-l="en">A session to agree the next steps</span></span></li></ul>
+        <a class="btn alt" href="#escribenos"><span data-l="es">Pedir presupuesto</span><span data-l="en">Request a quote</span><span class="sr">: <span data-l="es">Diagnóstico</span><span data-l="en">Assessment</span></span></a></article>
+      <article class="plan top rv"><h3><span data-l="es">Proyecto</span><span data-l="en">Project</span></h3><p class="lead" data-l="es">Del proceso ordenado a la solución funcionando.</p><p class="lead" data-l="en">From a tidy process to a working solution.</p><p class="dur"><span data-l="es">Duración</span><span data-l="en">Duration</span>: <b><span data-l="es">Según el alcance</span><span data-l="en">Depends on scope</span></b></p>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Rediseño del proceso antes de automatizar</span><span data-l="en">Process redesign before automating</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Implantación de gestión documental o IA</span><span data-l="en">Document management or AI implementation</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Integración con tu ERP y sistemas</span><span data-l="en">Integration with your ERP and systems</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Formación a tu equipo</span><span data-l="en">Training for your team</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Seguimiento tras la puesta en marcha</span><span data-l="en">Follow-up after go-live</span></span></li></ul>
+        <a class="btn" href="#escribenos"><span data-l="es">Pedir presupuesto</span><span data-l="en">Request a quote</span><span class="sr">: <span data-l="es">Proyecto</span><span data-l="en">Project</span></span></a></article>
+      <article class="plan rv"><h3><span data-l="es">Acompañamiento</span><span data-l="en">Ongoing support</span></h3><p class="lead" data-l="es">Un consultor de confianza, mes a mes.</p><p class="lead" data-l="en">A trusted consultant, month by month.</p><p class="dur"><span data-l="es">Duración</span><span data-l="en">Duration</span>: <b><span data-l="es">Mensual, sin permanencia</span><span data-l="en">Monthly, no minimum term</span></b></p>
+        <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Una sesión de trabajo al mes</span><span data-l="en">One working session a month</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Consultas entre sesiones</span><span data-l="en">Questions between sessions</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Revisión trimestral del plan</span><span data-l="en">Quarterly review of the plan</span></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><span data-l="es">Especialistas cuando hagan falta</span><span data-l="en">Specialists when needed</span></span></li></ul>
+        <a class="btn alt" href="#escribenos"><span data-l="es">Pedir presupuesto</span><span data-l="en">Request a quote</span><span class="sr">: <span data-l="es">Acompañamiento</span><span data-l="en">Ongoing support</span></span></a></article>
     </div>
+    <p class="foot-note" data-l="es">Si empiezas con un Diagnóstico, descontamos su importe del Proyecto.</p><p class="foot-note" data-l="en">If you start with an Assessment, we deduct its cost from the Project.</p>
   </section>
 
   <!-- Equipo -->
-  <section class="block" id="equipo">
-    <div class="wrap">
-      <div class="head">
-        <h2><span data-l="es">Un equipo pequeño, con mucho oficio.</span><span data-l="en">A small team, with a lot of craft.</span></h2>
-        <div></div>
-      </div>
-      <div class="founder">
-        <div>
-          <figure class="photo reveal"><img src="img/equipo-800.webp" srcset="img/equipo-480.webp 480w, img/equipo-800.webp 800w" sizes="(max-width: 960px) 360px, 410px" width="800" height="1000" alt="Equipo Aneker" data-alt-es="Equipo Aneker" data-alt-en="Aneker team" loading="lazy"></figure>
-        </div>
-        <div>
-          <p data-l="es">Detrás de Aneker hay más de 35 años de experiencia en tecnología, gestión documental y procesos digitales. Conocemos todas las fases de un proyecto: preventa, estimación de esfuerzo, consultoría técnica e implantación de principio a fin.</p>
-          <p data-l="en">Behind Aneker lie more than 35 years of experience in technology, document management and digital processes. We know every stage of a project: pre-sales, effort estimation, technical consulting and end-to-end delivery.</p>
-          <p data-l="es">Aneker es un guiño a darle la vuelta a las cosas: mirar los problemas desde un ángulo diferente hasta encontrar la salida. Es nuestra manera de trabajar.</p>
-          <p data-l="en">Aneker is a nod to turning things around: looking at problems from a different angle until the way out appears. It is how we work.</p>
-          <blockquote class="founder-quote">
-            <p data-l="es">La tecnología cambia cada año. El criterio para usarla bien se construye en décadas.</p>
-            <p data-l="en">Technology changes every year. The judgement to use it well takes decades to build.</p>
-            <footer><b>Aneker</b></footer>
-          </blockquote>
-        </div>
-      </div>
-
-      <div class="support">
-        <div>
-          <h3><span data-l="es">Nuestro equipo digital</span><span data-l="en">Our digital team</span></h3>
-          <p class="agents-note" data-l="es">Trabajamos junto a agentes de inteligencia artificial que hemos creado nosotros. Hacen el trabajo repetitivo en minutos; las personas revisan, deciden y responden. Sus nombres se leen igual al derecho y al revés.</p>
-          <p class="agents-note" data-l="en">We work alongside artificial intelligence agents we built ourselves. They handle repetitive work in minutes; people review, decide and answer. Their names read the same forwards and backwards.</p>
-          <ul class="agents">
-            <li><b>Ana<small><span data-l="es">Documentos · agente de IA</span><span data-l="en">Documents · AI agent</span></small></b><span class="what" data-l="es">Lee, clasifica y extrae datos de facturas, contratos y expedientes.</span><span class="what" data-l="en">Reads, classifies and extracts data from invoices, contracts and files.</span></li>
-            <li><b>Otto<small><span data-l="es">Estimaciones · agente de IA</span><span data-l="en">Estimates · AI agent</span></small></b><span class="what" data-l="es">Prepara estimaciones de esfuerzo, planificaciones y borradores de propuesta.</span><span class="what" data-l="en">Drafts effort estimates, project plans and proposal outlines.</span></li>
-            <li><b>Ava<small><span data-l="es">Análisis · agente de IA</span><span data-l="en">Analysis · AI agent</span></small></b><span class="what" data-l="es">Analiza procesos y datos para encontrar cuellos de botella y oportunidades.</span><span class="what" data-l="en">Analyses processes and data to find bottlenecks and opportunities.</span></li>
-            <li><b>Bob<small><span data-l="es">Asistencia · agente de IA</span><span data-l="en">Assistance · AI agent</span></small></b><span class="what" data-l="es">Resuelve dudas técnicas y prepara documentación para los equipos.</span><span class="what" data-l="en">Answers technical questions and prepares documentation for teams.</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3><span data-l="es">Nuestra red de especialistas</span><span data-l="en">Our specialist network</span></h3>
-          <p class="agents-note" data-l="es">Cuando un proyecto lo necesita, sumamos especialistas de confianza. Tú sigues teniendo un único interlocutor.</p>
-          <p class="agents-note" data-l="en">When a project needs it, we bring in trusted specialists. You still have one single point of contact.</p>
-          <ul class="roles">
-            <li><b><span data-l="es">Integración de sistemas</span><span data-l="en">Systems integration</span></b><span class="what" data-l="es">ERP, bases de datos y conectores entre aplicaciones.</span><span class="what" data-l="en">ERP, databases and connectors between applications.</span></li>
-            <li><b><span data-l="es">Arquitectura cloud</span><span data-l="en">Cloud architecture</span></b><span class="what" data-l="es">Diseño y despliegue de soluciones en la nube.</span><span class="what" data-l="en">Design and deployment of cloud solutions.</span></li>
-            <li><b><span data-l="es">Seguridad y cumplimiento</span><span data-l="en">Security and compliance</span></b><span class="what" data-l="es">Protección de datos, normativa y auditorías.</span><span class="what" data-l="en">Data protection, regulation and audits.</span></li>
-            <li><b><span data-l="es">Desarrollo a medida</span><span data-l="en">Custom development</span></b><span class="what" data-l="es">Aplicaciones, automatizaciones y scripts específicos.</span><span class="what" data-l="en">Applications, automations and bespoke scripts.</span></li>
-            <li><b><span data-l="es">Firma digital y validez legal</span><span data-l="en">Digital signature and legal validity</span></b><span class="what" data-l="es">Certificados digitales, firma electrónica y validación de documentos.</span><span class="what" data-l="en">Digital certificates, electronic signatures and document validation.</span></li>
-            <li><b><span data-l="es">UX y diseño de sistemas</span><span data-l="en">UX and systems design</span></b><span class="what" data-l="es">Experiencia de usuario, interfaces y arquitectura de información.</span><span class="what" data-l="en">User experience, interfaces and information architecture.</span></li>
-          </ul>
-        </div>
-      </div>
-      </div>
-    </div>
+  <section class="sec wrap" id="equipo">
+    <div class="head rv"><h2 class="h2"><span data-l="es">El equipo que te acompaña</span><span data-l="en">The team by your side</span></h2><p class="sub" data-l="es">Un interlocutor de principio a fin, apoyado por cuatro agentes de IA que hemos creado nosotros y por una red de especialistas.</p><p class="sub" data-l="en">One point of contact from start to finish, backed by four AI agents we built ourselves and a network of specialists.</p></div>
+    <ul class="team">
+      <li class="rv"><span class="face" style="background:var(--art-1)" aria-hidden="true">A</span><div><h3>Ana</h3><small><span data-l="es">Documentos · agente de IA</span><span data-l="en">Documents · AI agent</span></small><p data-l="es">Lee, clasifica y extrae datos de facturas, contratos y expedientes.</p><p data-l="en">Reads, classifies and extracts data from invoices, contracts and files.</p></div></li>
+      <li class="rv"><span class="face" style="background:var(--art-2)" aria-hidden="true">O</span><div><h3>Otto</h3><small><span data-l="es">Estimaciones · agente de IA</span><span data-l="en">Estimates · AI agent</span></small><p data-l="es">Prepara estimaciones de esfuerzo, planificaciones y borradores de propuesta.</p><p data-l="en">Prepares effort estimates, plans and draft proposals.</p></div></li>
+      <li class="rv"><span class="face" style="background:var(--art-3)" aria-hidden="true">A</span><div><h3>Ava</h3><small><span data-l="es">Análisis · agente de IA</span><span data-l="en">Analysis · AI agent</span></small><p data-l="es">Analiza procesos y datos para encontrar cuellos de botella y oportunidades.</p><p data-l="en">Analyses processes and data to find bottlenecks and opportunities.</p></div></li>
+      <li class="rv"><span class="face" style="background:var(--art-4)" aria-hidden="true">B</span><div><h3>Bob</h3><small><span data-l="es">Asistencia · agente de IA</span><span data-l="en">Assistance · AI agent</span></small><p data-l="es">Resuelve dudas técnicas y prepara documentación para los equipos.</p><p data-l="en">Answers technical questions and prepares documentation for teams.</p></div></li>
+    </ul>
+    <div class="net rv"><h3><span data-l="es">Especialistas que se suman cuando hacen falta</span><span data-l="en">Specialists who join when needed</span></h3><ul><li><span data-l="es">Integración de sistemas</span><span data-l="en">Systems integration</span></li><li><span data-l="es">Arquitectura cloud</span><span data-l="en">Cloud architecture</span></li><li><span data-l="es">Seguridad y cumplimiento</span><span data-l="en">Security and compliance</span></li><li><span data-l="es">Desarrollo a medida</span><span data-l="en">Custom development</span></li><li><span data-l="es">Firma digital y validez legal</span><span data-l="en">Digital signatures and legal validity</span></li><li><span data-l="es">UX y diseño de sistemas</span><span data-l="en">UX and systems design</span></li></ul></div>
   </section>
 
   <!-- Cuaderno -->
-  <section class="block" id="cuaderno">
-    <div class="wrap">
-      <div class="head">
-        <h2><span data-l="es">Cuaderno</span><span data-l="en">Notebook</span></h2>
-        <p data-l="es">Lo que aprendemos en los proyectos, contado para quien tiene que decidir.</p>
-        <p data-l="en">What we learn on projects, written for the people who have to decide.</p>
+  <section class="sec wrap" id="cuaderno">
+    <div class="row"><div><h2 class="h2 rv"><span data-l="es">Cuaderno: procesos, documentos e IA</span><span data-l="en">Notebook: processes, documents and AI</span></h2><p class="sub" data-l="es">Artículos breves escritos a partir de proyectos reales.</p><p class="sub" data-l="en">Short articles drawn from real projects, written in Spanish.</p></div><a class="under" href="/cuaderno/"><span data-l="es">Todos los artículos →</span><span data-l="en">All articles →</span></a></div>
+    <ul class="posts">
+        <li class="rv"><a href="/cuaderno/ia-no-arregla-un-proceso-desordenado/"><img class="pic" src="img/cuaderno/ia-datos-basura.webp" alt="" loading="lazy" width="1200" height="994">
+          <p><span data-l="es">20 oct 2026</span><span data-l="en">20 Oct 2026</span> · <span data-l="es">7 min de lectura</span><span data-l="en">7 min read</span></p><h3><span data-l="es">La inteligencia artificial no arregla un proceso desordenado</span><span data-l="en">Artificial intelligence won’t fix a messy process</span></h3></a></li>
+        <li class="rv"><a href="/cuaderno/agentes-que-leen-facturas/"><img class="pic" src="img/cuaderno/fotos/facturas-thumb.webp" alt="" loading="lazy" width="800" height="450">
+          <p><span data-l="es">20 oct 2026</span><span data-l="en">20 Oct 2026</span> · <span data-l="es">5 min de lectura</span><span data-l="en">5 min read</span></p><h3><span data-l="es">Agentes que leen facturas: qué funciona y qué no</span><span data-l="en">Agents that read invoices: what works and what doesn’t</span></h3></a></li>
+        <li class="rv"><a href="/cuaderno/como-estimar-un-proyecto/"><img class="pic" src="img/cuaderno/fotos/estimar-thumb.webp" alt="" loading="lazy" width="800" height="450">
+          <p><span data-l="es">20 oct 2026</span><span data-l="en">20 Oct 2026</span> · <span data-l="es">8 min de lectura</span><span data-l="en">8 min read</span></p><h3><span data-l="es">Cómo estimar un proyecto sin que se te vaya de las manos</span><span data-l="en">How to estimate a project without losing control</span></h3></a></li>
+        <li class="rv"><a href="/cuaderno/cinco-senales-archivo-necesita-revision/"><img class="pic" src="img/cuaderno/fotos/archivo-thumb.webp" alt="" loading="lazy" width="800" height="450">
+          <p><span data-l="es">20 oct 2026</span><span data-l="en">20 Oct 2026</span> · <span data-l="es">6 min de lectura</span><span data-l="en">6 min read</span></p><h3><span data-l="es">Cinco señales de que tu archivo necesita una revisión</span><span data-l="en">Five signs your archive needs a review</span></h3></a></li>
+    </ul>
+  </section>
+
+  <!-- Preguntas frecuentes -->
+  <section class="sec wrap" id="faq">
+    <div class="faq">
+      <div><h2 class="h2 rv"><span data-l="es">Lo que nos preguntan antes de empezar</span><span data-l="en">What people ask us before starting</span></h2>
+        <p class="sub" data-l="es">¿No ves la tuya? Escríbenos y te respondemos en menos de 24 horas laborables.</p><p class="sub" data-l="en">Can’t see yours? Write to us and we’ll reply within 24 working hours.</p>
+        <a class="under" href="mailto:hola@aneker.es">hola@aneker.es</a></div>
+      <div class="ans">
+          <div class="it"><h3><button type="button" aria-expanded="true" aria-controls="q1"><span><span data-l="es">¿Con qué empresas trabajáis?</span><span data-l="en">Which companies do you work with?</span></span><span class="sign" aria-hidden="true"></span></button></h3><div id="q1"><p data-l="es">Con dirección de pymes, responsables de TI y sistemas, y equipos de finanzas y administración.</p><p data-l="en">With SME management, IT and systems managers, and finance and administration teams.</p></div></div>
+          <div class="it"><h3><button type="button" aria-expanded="true" aria-controls="q2"><span><span data-l="es">¿Con quién trabajaremos?</span><span data-l="en">Who will we work with?</span></span><span class="sign" aria-hidden="true"></span></button></h3><div id="q2"><p data-l="es">Con un solo interlocutor de principio a fin, apoyado por nuestro equipo digital y una red de especialistas cuando el proyecto lo pide.</p><p data-l="en">With a single point of contact from start to finish, backed by our digital team and a network of specialists when the project calls for it.</p></div></div>
+          <div class="it"><h3><button type="button" aria-expanded="true" aria-controls="q3"><span><span data-l="es">¿Cuánto cuesta un proyecto?</span><span data-l="en">How much does a project cost?</span></span><span class="sign" aria-hidden="true"></span></button></h3><div id="q3"><p data-l="es">Depende del alcance, así que no publicamos tarifas. Tras una primera conversación recibes una estimación de esfuerzo y coste por escrito, y decides con ella delante.</p><p data-l="en">It depends on the scope, so we don’t publish rates. After a first conversation you get a written estimate of effort and cost, and you decide with it in front of you.</p></div></div>
+          <div class="it"><h3><button type="button" aria-expanded="true" aria-controls="q4"><span><span data-l="es">¿Cuánto dura un proyecto?</span><span data-l="en">How long does a project take?</span></span><span class="sign" aria-hidden="true"></span></button></h3><div id="q4"><p data-l="es">El Diagnóstico, dos semanas. El Proyecto depende de cuántos procesos, documentos y sistemas intervienen; lo sabrás en la propuesta, antes de empezar.</p><p data-l="en">The Assessment takes two weeks. A Project depends on how many processes, documents and systems are involved; you will know from the proposal, before we start.</p></div></div>
+          <div class="it"><h3><button type="button" aria-expanded="true" aria-controls="q5"><span><span data-l="es">¿Por qué no automatizar directamente?</span><span data-l="en">Why not automate straight away?</span></span><span class="sign" aria-hidden="true"></span></button></h3><div id="q5"><p data-l="es">Porque no quieres automatizar un caos. Primero ordenamos el proceso; después la tecnología rinde mucho más.</p><p data-l="en">Because you don’t want to automate chaos. First we tidy up the process; then technology delivers far more.</p></div></div>
+          <div class="it"><h3><button type="button" aria-expanded="true" aria-controls="q6"><span><span data-l="es">¿Qué nos llevamos al final?</span><span data-l="en">What do we get at the end?</span></span><span class="sign" aria-hidden="true"></span></button></h3><div id="q6"><p data-l="es">El mapa del proceso, el proceso nuevo por escrito, la solución en marcha, tu equipo formado y la documentación para seguir por vuestra cuenta.</p><p data-l="en">The process map, the new process in writing, the solution up and running, your team trained and the documentation to carry on by yourselves.</p></div></div>
       </div>
-      <div class="notes">
-        <article class="lead">
-          <figure class="photo reveal"><img src="img/cuaderno/ia-datos-basura.webp" alt="" loading="lazy" width="1200" height="994"></figure>
-          <p class="meta"><span data-l="es">Inteligencia artificial · 7 min de lectura</span><span data-l="en">Artificial intelligence · 7 min read</span></p>
-          <h3><a href="/cuaderno/ia-no-arregla-un-proceso-desordenado/"><span data-l="es">La inteligencia artificial no arregla un proceso desordenado</span><span data-l="en">Artificial intelligence won't fix a messy process</span></a></h3>
-          <p class="dek" data-l="es">Antes de automatizar conviene mirar el proceso desde el otro lado. Qué revisar primero y por qué.</p>
-          <p class="dek" data-l="en">Before automating, look at the process from the other side. What to review first, and why.</p>
-        </article>
-
-        <div>
-          <article class="mini">
-            <figure class="photo reveal"><img src="img/cuaderno/fotos/facturas-thumb.webp" alt="" loading="lazy" width="800" height="450"></figure>
-            <div>
-              <p class="meta"><span data-l="es">Inteligencia artificial · 5 min</span><span data-l="en">Artificial intelligence · 5 min</span></p>
-              <h4><a href="/cuaderno/agentes-que-leen-facturas/"><span data-l="es">Agentes que leen facturas: qué funciona y qué no</span><span data-l="en">Agents that read invoices: what works and what doesn't</span></a></h4>
-            </div>
-          </article>
-
-          <article class="mini">
-            <figure class="photo reveal"><img src="img/cuaderno/fotos/estimar-thumb.webp" alt="" loading="lazy" width="800" height="450"></figure>
-            <div>
-              <p class="meta"><span data-l="es">Consultoría · 8 min</span><span data-l="en">Consulting · 8 min</span></p>
-              <h4><a href="/cuaderno/como-estimar-un-proyecto/"><span data-l="es">Cómo estimar un proyecto sin que se te vaya de las manos</span><span data-l="en">How to estimate a project without losing control</span></a></h4>
-            </div>
-          </article>
-
-          <article class="mini">
-            <figure class="photo reveal"><img src="img/cuaderno/fotos/archivo-thumb.webp" alt="" loading="lazy" width="800" height="450"></figure>
-            <div>
-              <p class="meta"><span data-l="es">Gestión documental · 6 min</span><span data-l="en">Document management · 6 min</span></p>
-              <h4><a href="/cuaderno/cinco-senales-archivo-necesita-revision/"><span data-l="es">Cinco señales de que tu archivo necesita una revisión</span><span data-l="en">Five signs your archive needs a review</span></a></h4>
-            </div>
-          </article>
-        </div>
-      </div>
-      <p class="more"><a href="/cuaderno/"><span data-l="es">Ver todo el cuaderno →</span><span data-l="en">See all articles →</span></a></p>
     </div>
   </section>
 
   <!-- Herramientas -->
-  <section class="block" id="herramientas">
-    <div class="wrap">
-      <div class="head">
-        <h2><span data-l="es">Herramientas propias para trabajar más rápido.</span><span data-l="en">In-house tools to work faster.</span></h2>
-        <p data-l="es">Desarrollamos aplicaciones para acelerar los proyectos y reducir errores. Algunas están disponibles para clientes y colaboradores.</p>
-        <p data-l="en">We build applications that speed up projects and reduce errors. Some of them are available to clients and partners.</p>
-      </div>
-      <div class="tool-grid">
-        <article class="tool-card">
-          <div class="tool-card-img">
-            <img src="img/TheJTool.png" alt="TheJTool">
-          </div>
-          <div class="tool-card-body">
-            <h3>TheJTool</h3>
-            <p data-l="es">Suite de utilidades para proyectos de gestión documental, todo en el navegador.</p>
-            <p data-l="en">Suite of utilities for document management projects, all in the browser.</p>
-            <ul data-l="es">
-              <li>Constructor de estructuras documentales</li>
-              <li>Diseño de formularios electrónicos</li>
-              <li>Estimaciones y planificación Gantt</li>
-              <li>Asistentes con IA</li>
-            </ul>
-            <ul data-l="en">
-              <li>Document structure builder</li>
-              <li>Electronic form designer</li>
-              <li>Effort estimates and Gantt planning</li>
-              <li>AI assistants</li>
-            </ul>
-            <a class="link" href="https://app.aneker.es" target="_blank" rel="noopener"><span data-l="es">Acceder a TheJTool</span><span data-l="en">Sign in to TheJTool</span><span class="sr" data-l="es"> (se abre en una pestaña nueva)</span><span class="sr" data-l="en"> (opens in a new tab)</span></a>
-            <small data-l="es">Acceso para usuarios autorizados.</small>
-            <small data-l="en">For authorised users.</small>
-          </div>
-        </article>
-
-        <article class="tool-card">
-          <div class="tool-card-img">
-            <img src="img/mebuki.png" alt="mebuki: el brote de tu sostenibilidad, medido con IA">
-          </div>
-          <div class="tool-card-body">
-            <h3>mebuki</h3>
-            <p data-l="es">Plataforma de huella ambiental. Convierte facturas y consumos en métricas trazables de CO₂e.</p>
-            <p data-l="en">Environmental footprint platform. Converts invoices and consumption into traceable CO₂e metrics.</p>
-            <ul data-l="es">
-              <li>Lectura automática con IA</li>
-              <li>Cálculo de huella de carbono</li>
-              <li>Trazabilidad completa</li>
-              <li>Seguimiento de biodiversidad</li>
-            </ul>
-            <ul data-l="en">
-              <li>Automated AI reading</li>
-              <li>Carbon footprint calculation</li>
-              <li>Full traceability</li>
-              <li>Biodiversity tracking</li>
-            </ul>
-            <a class="link" href="https://mebuki.aneker.es" target="_blank" rel="noopener"><span data-l="es">Acceder a mebuki</span><span data-l="en">Sign in to mebuki</span><span class="sr" data-l="es"> (se abre en una pestaña nueva)</span><span class="sr" data-l="en"> (opens in a new tab)</span></a>
-            <small data-l="es">Disponible para clientes y colaboradores.</small>
-            <small data-l="en">Available to clients and partners.</small>
-          </div>
-        </article>
-
-        <article class="tool-card">
-          <div class="tool-card-img">
-            <img src="img/process-consultant.png" alt="Process Consultant: flujo de trabajo por roles, proceso actual frente a optimizado">
-          </div>
-          <div class="tool-card-body">
-            <h3>Process Consultant</h3>
-            <p data-l="es">Analiza un proceso en seis pasos guiados. La IA encuentra las causas de los problemas, diseña el proceso mejorado y prepara el informe.</p>
-            <p data-l="en">Analyses a process in six guided steps. AI finds the root causes, designs the improved process and drafts the report.</p>
-            <ul data-l="es">
-              <li>Flujo de trabajo por roles y tiempos</li>
-              <li>Diagnóstico de causas, no de síntomas</li>
-              <li>Casos de uso de IA con ahorro estimado</li>
-              <li>SOP, checklist e informe ejecutivo en Word</li>
-            </ul>
-            <ul data-l="en">
-              <li>Workflow by role, with timings</li>
-              <li>Root causes, not symptoms</li>
-              <li>AI use cases with estimated savings</li>
-              <li>SOP, checklist and executive report in Word</li>
-            </ul>
-            <a class="link" href="https://processconsultant.aneker.es" target="_blank" rel="noopener"><span data-l="es">Acceder a Process Consultant</span><span data-l="en">Sign in to Process Consultant</span><span class="sr" data-l="es"> (se abre en una pestaña nueva)</span><span class="sr" data-l="en"> (opens in a new tab)</span></a>
-            <small data-l="es">Acceso para usuarios autorizados.</small>
-            <small data-l="en">For authorised users.</small>
-          </div>
-        </article>
-      </div>
+  <section class="sec wrap" id="herramientas">
+    <div class="head rv"><h2 class="h2"><span data-l="es">Herramientas propias</span><span data-l="en">Our own tools</span></h2><p class="sub" data-l="es">Lo que hemos construido para trabajar mejor.</p><p class="sub" data-l="en">What we have built to work better.</p></div>
+    <div class="tools">
+      <a class="rv" href="https://nagare.aneker.es" target="_blank" rel="noopener"><img src="img/nagare.webp" alt="" loading="lazy" width="960" height="504"><div><h3>Nagare <span aria-hidden="true">↗</span><span class="sr"><span data-l="es"> (se abre en una pestaña nueva)</span><span data-l="en"> (opens in a new tab)</span></span></h3><p data-l="es">Analiza tus procesos con IA, como lo haría un consultor: mapa, causas de los atascos y plan de mejora.</p><p data-l="en">Analyses your processes with AI, as a consultant would: map, causes of bottlenecks and an improvement plan.</p></div></a>
+      <a class="rv" href="https://mebuki.aneker.es" target="_blank" rel="noopener"><img src="img/mebuki.webp" alt="" loading="lazy" width="960" height="504"><div><h3>mebuki <span aria-hidden="true">↗</span><span class="sr"><span data-l="es"> (se abre en una pestaña nueva)</span><span data-l="en"> (opens in a new tab)</span></span></h3><p data-l="es">Plataforma de huella de carbono que parte de tus propios documentos.</p><p data-l="en">Carbon footprint platform that starts from your own documents.</p></div></a>
+      <a class="rv" href="https://app.aneker.es" target="_blank" rel="noopener"><img src="img/thejtool.webp" alt="" loading="lazy" width="960" height="504"><div><h3>TheJTool <span aria-hidden="true">↗</span><span class="sr"><span data-l="es"> (se abre en una pestaña nueva)</span><span data-l="en"> (opens in a new tab)</span></span></h3><p data-l="es">Utilidades de gestión documental para nuestros proyectos. Acceso autorizado.</p><p data-l="en">Document management utilities for our projects. Authorised access.</p></div></a>
     </div>
   </section>
 
   <!-- Contacto -->
-  <section class="block" id="contacto">
-    <div class="wrap">
-      <div class="contact">
-        <div>
-          <h2 style="margin:0;font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-0.02em;color:var(--ink)"><span data-l="es">¿Le damos la vuelta a tu proyecto?</span><span data-l="en">Shall we turn your project around?</span></h2>
-          <p data-l="es">Cuéntanos en qué punto estás. Te responderá una persona, no un sistema automático.</p>
-          <p data-l="en">Tell us where you are. A real person will reply, not an automated system.</p>
-          <a class="mail" id="lnkEmail" href="#"></a>
-          <ul class="other">
-            <li id="calItem" hidden><a id="lnkCal" href="#" target="_blank" rel="noopener"><span data-l="es">Agenda una reunión de 30 minutos, sin compromiso</span><span data-l="en">Book a 30-minute meeting, no strings attached</span></a></li>
-            <li><a id="lnkIn" href="#" target="_blank" rel="noopener"><span data-l="es">Síguenos en LinkedIn</span><span data-l="en">Follow us on LinkedIn</span></a></li>
-          </ul>
-        </div>
+  <section class="sec wrap" id="contacto">
+    <div class="plate"><div>
+      <div class="with"><span class="faces" aria-hidden="true"><i style="background:var(--art-1)"></i><i style="background:var(--art-2)"></i><i style="background:var(--art-3)"></i><i style="background:var(--art-4)"></i></span><span data-l="es">Habla con quien hará el trabajo</span><span data-l="en">Talk to whoever will do the work</span></div>
+      <h2><span data-l="es">¿Por qué hacerlo como siempre?</span><span data-l="en">Why do it the way you always have?</span></h2>
+      <p data-l="es">Cuéntanos qué estás decidiendo. Te respondemos en menos de 24 horas laborables y la primera llamada es gratis.</p><p data-l="en">Tell us what you are deciding. We reply within 24 working hours and the first call is free.</p>
+      <div class="acts"><a class="btn" href="#escribenos"><span data-l="es">Hablemos →</span><span data-l="en">Let’s talk →</span></a><a class="btn alt" href="mailto:hola@aneker.es">hola@aneker.es</a></div>
+    </div></div>
 
-        <form id="contactForm" novalidate>
+    <div class="write" id="escribenos">
+      <div><h2><span data-l="es">Escríbenos</span><span data-l="en">Write to us</span></h2>
+        <p class="sub" data-l="es">Te responderá una persona, no un sistema automático.</p><p class="sub" data-l="en">A real person will reply, not an automated system.</p>
+        <ul><li id="calItem" hidden><a class="under" id="lnkCal" href="#" target="_blank" rel="noopener"><span data-l="es">Agenda una reunión de 30 minutos, sin compromiso</span><span data-l="en">Book a 30-minute meeting, no strings attached</span></a></li></ul></div>
+      <form class="card" id="contactForm" novalidate>
           <div class="two">
             <div class="field">
               <label for="f-name"><span data-l="es">Nombre</span><span data-l="en">Name</span></label>
@@ -952,318 +244,30 @@
           <div class="field">
             <label class="consent">
               <input type="checkbox" name="consent" id="f-consent" required aria-describedby="e-consent">
-              <span><span data-l="es">He leído la <a href="privacidad.html">política de privacidad</a> y acepto que uséis mis datos para responder a mi mensaje.</span><span data-l="en">I have read the <a href="privacidad.html">privacy policy</a> and agree to my details being used to reply to my message.</span></span>
+              <span><span data-l="es">He leído la <a href="/privacidad.html">política de privacidad</a> y acepto que uséis mis datos para responder a mi mensaje.</span><span data-l="en">I have read the <a href="/privacidad.html">privacy policy</a> and agree to my details being used to reply to my message.</span></span>
             </label>
             <p class="err" id="e-consent"></p>
           </div>
           <div><button class="btn" type="submit"><span data-l="es">Enviar mensaje</span><span data-l="en">Send message</span></button></div>
           <p class="status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
-      </div>
     </div>
   </section>
-
 </main>
 
+<!-- 14. Pie -->
 <footer>
-  <div class="wrap">
-    <span class="mark">ane<span class="k">k</span>er</span>
-    <span>© <span id="year">2026</span> Aneker. <span data-l="es">Otra mirada. Mejores resultados.</span><span data-l="en">A different view. Better results.</span></span>
-    <nav aria-label="Legal">
-      <a href="aviso-legal.html"><span data-l="es">Aviso legal</span><span data-l="en">Legal notice</span></a>
-      <a href="privacidad.html"><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></a>
-    </nav>
+  <div class="wrap cols">
+    <div class="about"><a class="logo" href="#inicio" aria-label="Aneker">ane<span class="k">k</span>er</a>
+      <p data-l="es">Consultoría de procesos, gestión documental e IA aplicada. Otra mirada. Mejores resultados.</p><p data-l="en">Process consulting, document management and applied AI. A different view. Better results.</p>
+      <form class="news" id="news" novalidate><label for="n-email"><span data-l="es">Recibe los artículos del Cuaderno</span><span data-l="en">Get the Notebook articles</span></label><div><input id="n-email" type="email" autocomplete="email" placeholder="Tu correo de trabajo" aria-describedby="e-news"><button class="btn" type="submit"><span data-l="es">Suscribirme</span><span data-l="en">Subscribe</span></button></div><p class="note"><span data-l="es">Te enviaremos una confirmación. Consulta la <a href="/privacidad.html">política de privacidad</a>.</span><span data-l="en">We will send you a confirmation. See the <a href="/privacidad.html">privacy policy</a>.</span></p><input class="hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" id="e-news" role="status"></p><p class="done" id="ok-news" role="status"></p></form></div>
+    <div><h2>Aneker</h2><ul><li><a href="#metodo"><span data-l="es">Cómo trabajamos</span><span data-l="en">How we work</span></a></li><li><a href="#planes"><span data-l="es">Planes</span><span data-l="en">Plans</span></a></li><li><a href="/cuaderno/"><span data-l="es">Cuaderno</span><span data-l="en">Notebook</span></a></li><li><a href="#herramientas"><span data-l="es">Herramientas</span><span data-l="en">Tools</span></a></li></ul></div>
+    <div><h2><span data-l="es">Servicios</span><span data-l="en">Services</span></h2><ul><li><a href="#servicios"><span data-l="es">Procesos</span><span data-l="en">Processes</span></a></li><li><a href="#servicios"><span data-l="es">Gestión documental</span><span data-l="en">Document management</span></a></li><li><a href="#servicios"><span data-l="es">IA aplicada</span><span data-l="en">Applied AI</span></a></li><li><a href="#servicios"><span data-l="es">Todos</span><span data-l="en">All</span></a></li></ul></div>
+    <div><h2><span data-l="es">Contacto</span><span data-l="en">Contact</span></h2><ul><li><a href="mailto:hola@aneker.es">hola@aneker.es</a></li><li><a href="https://www.linkedin.com/company/aneker" target="_blank" rel="noopener">LinkedIn<span class="sr"><span data-l="es"> (se abre en una pestaña nueva)</span><span data-l="en"> (opens in a new tab)</span></span></a></li></ul></div>
   </div>
+  <div class="wrap legal"><span>© <span id="year">2026</span> Aneker. <span data-l="es">Todos los derechos reservados.</span><span data-l="en">All rights reserved.</span></span><nav aria-label="Legal"><a href="/privacidad.html"><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></a><a href="/aviso-legal.html"><span data-l="es">Aviso legal</span><span data-l="en">Legal notice</span></a></nav></div>
 </footer>
 
-<script>
-  /* ===== CONFIGURACIÓN: cambia aquí tus datos ===== */
-  var CONFIG = {
-    email: 'hola@aneker.es',
-    linkedin: 'https://www.linkedin.com/company/aneker',
-    calendar: '', // Pon aquí tu enlace de Calendly (p. ej. 'https://calendly.com/tu-usuario'). Vacío = el enlace no se muestra.
-    formEndpoint: '/api/contact'
-  };
-  /* ================================================ */
-
-  (function () {
-    var root = document.documentElement;
-    var themeBtn = document.getElementById('themeBtn');
-    var langBtns = document.querySelectorAll('[data-set-lang]');
-    var meta = document.querySelector('meta[name="description"]');
-    var T = {
-      es: {
-        desc: 'Consultora de procesos, gestión documental e inteligencia artificial. Más de 35 años de experiencia. Otra mirada. Mejores resultados.',
-        toLight: 'Cambiar a modo claro', toDark: 'Cambiar a modo oscuro',
-        errName: 'Escribe tu nombre.',
-        errEmailEmpty: 'Escribe tu email para que podamos responderte.',
-        errEmail: 'Revisa el email: parece que falta algo (por ejemplo, nombre@empresa.es).',
-        errMsg: 'Cuéntanos brevemente qué necesitas.',
-        consent: 'Para enviar el mensaje, marca la casilla de la política de privacidad.',
-        fix: 'Revisa los campos marcados.',
-        sending: 'Enviando…',
-        ok: 'Gracias, te respondemos en menos de 24 horas laborables.',
-        fail: 'No se ha podido enviar el mensaje. Tu texto sigue en el formulario.',
-        failMail: 'Enviarlo por email',
-        chars: ' caracteres restantes',
-        mailOpen: 'Se ha abierto tu programa de correo con el mensaje listo para enviar.',
-        subject: 'Contacto desde aneker.es'
-      },
-      en: {
-        desc: 'Consultancy in processes, document management and artificial intelligence. More than 35 years of experience. A different view. Better results.',
-        toLight: 'Switch to light mode', toDark: 'Switch to dark mode',
-        errName: 'Enter your name.',
-        errEmailEmpty: 'Enter your email so we can reply.',
-        errEmail: 'Check the email address: something seems to be missing (e.g. name@company.com).',
-        errMsg: 'Tell us briefly what you need.',
-        consent: 'To send your message, tick the privacy policy box.',
-        fix: 'Please check the highlighted fields.',
-        sending: 'Sending…',
-        ok: 'Thank you, we will reply within 24 business hours.',
-        fail: 'Your message could not be sent. Your text is still in the form.',
-        failMail: 'Send it by email',
-        chars: ' characters left',
-        mailOpen: 'Your email app has opened with the message ready to send.',
-        subject: 'Contact from aneker.es'
-      }
-    };
-    function lang() { return root.getAttribute('data-lang') === 'en' ? 'en' : 'es'; }
-    function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-
-    var mail = document.getElementById('lnkEmail');
-    mail.href = 'mailto:' + CONFIG.email; mail.textContent = CONFIG.email;
-    document.getElementById('lnkIn').href = CONFIG.linkedin;
-    if (CONFIG.calendar && CONFIG.calendar.indexOf('TU-') === -1) {
-      document.getElementById('lnkCal').href = CONFIG.calendar;
-      document.getElementById('calItem').hidden = false;
-    }
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    // Imágenes: si falta el archivo, se muestra un hueco con la indicación
-    var imgs = document.querySelectorAll('.photo img');
-    imgs.forEach(function (img) {
-      var fig = img.parentNode;
-      function bad() { fig.classList.add('empty'); }
-      img.addEventListener('error', bad);
-      if (img.complete && img.naturalWidth === 0) bad();
-    });
-    function setAlts(l) { imgs.forEach(function (img) { img.alt = img.getAttribute('data-alt-' + l) || ''; }); }
-
-    // Aparición de imágenes al hacer scroll
-    var turn = document.getElementById('turn');
-    if (turn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) turn.classList.add('is-animated');
-    var reveals = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-      }, { threshold: 0.15 });
-      reveals.forEach(function (r) { io.observe(r); });
-    } else { reveals.forEach(function (r) { r.classList.add('in'); }); }
-
-    // Servicios: otra mirada
-    var lens = document.getElementById('lensBtn'), svc = document.getElementById('servicios');
-    lens.addEventListener('click', function () {
-      var on = !svc.classList.contains('flipped');
-      svc.classList.toggle('flipped', on);
-      lens.setAttribute('aria-pressed', on ? 'true' : 'false');
-      lens.querySelector('.lbl-a').hidden = on;
-      lens.querySelector('.lbl-b').hidden = !on;
-    });
-
-    // Menú móvil
-    var bar = document.getElementById('bar');
-    var menuBtn = document.getElementById('menuBtn');
-    function setMenu(open) {
-      bar.classList.toggle('open', open);
-      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    }
-    menuBtn.addEventListener('click', function () { setMenu(!bar.classList.contains('open')); });
-    document.getElementById('menu').addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && bar.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
-    });
-    document.addEventListener('click', function (e) { if (bar.classList.contains('open') && !bar.contains(e.target)) setMenu(false); });
-
-    // Navegación: marca la sección visible
-    var navLinks = document.querySelectorAll('nav.main a[href^="#"]');
-    if ('IntersectionObserver' in window) {
-      var secIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          navLinks.forEach(function (a) {
-            if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true');
-            else a.removeAttribute('aria-current');
-          });
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      ['top', 'servicios', 'metodo', 'equipo', 'cuaderno', 'herramientas', 'contacto'].forEach(function (id) {
-        var el = document.getElementById(id); if (el) secIO.observe(el);
-      });
-    }
-
-    // Barra: muestra la marca pequeña al pasar la grande
-    var big = document.getElementById('bigMark'), mini = document.getElementById('miniMark');
-    function onScroll() {
-      var past = big.getBoundingClientRect().bottom < bar.offsetHeight;
-      bar.classList.toggle('scrolled', past);
-      mini.setAttribute('tabindex', past ? '0' : '-1');
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    function updateThemeLabel() {
-      themeBtn.setAttribute('aria-label', root.getAttribute('data-theme') === 'dark' ? T[lang()].toLight : T[lang()].toDark);
-    }
-    themeBtn.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      updateThemeLabel();
-      save('ak-theme', next);
-    });
-
-    var select = document.querySelector('select[name="topic"]');
-    function setLang(l) {
-      root.setAttribute('data-lang', l);
-      root.setAttribute('lang', l);
-      langBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-set-lang') === l ? 'true' : 'false'); });
-      meta.setAttribute('content', T[l].desc);
-      setAlts(l);
-      var first = select.querySelector('option[data-l="' + l + '"]');
-      if (select.selectedOptions[0] && select.selectedOptions[0].getAttribute('data-l') !== l) first.selected = true;
-      Array.prototype.forEach.call(select.options, function (o) { o.disabled = o.getAttribute('data-l') !== l; });
-      updateThemeLabel();
-      save('ak-lang', l);
-    }
-    langBtns.forEach(function (b) { b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); }); });
-    setLang(lang());
-
-    var form = document.getElementById('contactForm');
-    var status = document.getElementById('formStatus');
-    var submitBtn = form.querySelector('button[type="submit"]');
-    var formLoadTime = Date.now(); // Protección antispam: el servidor rechaza envíos en menos de 3 s
-    var F = {
-      name: document.getElementById('f-name'),
-      email: document.getElementById('f-email'),
-      message: document.getElementById('f-message'),
-      consent: document.getElementById('f-consent')
-    };
-    var counter = document.getElementById('c-message');
-
-    function setStatus(kind, text, html) {
-      status.className = 'status' + (kind ? ' is-' + kind : '');
-      status.textContent = text || '';
-      if (html) status.appendChild(html);
-    }
-    function setErr(input, msg) {
-      var e = document.getElementById(input.getAttribute('aria-describedby').split(' ')[0]);
-      e.textContent = msg || '';
-      if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
-    }
-    function validate(t) {
-      var errs = [];
-      var name = F.name.value.trim(), email = F.email.value.trim(), msg = F.message.value.trim();
-      setErr(F.name, name ? '' : t.errName); if (!name) errs.push(F.name);
-      var okMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-      setErr(F.email, email ? (okMail ? '' : t.errEmail) : t.errEmailEmpty); if (!okMail) errs.push(F.email);
-      setErr(F.message, msg ? '' : t.errMsg); if (!msg) errs.push(F.message);
-      setErr(F.consent, F.consent.checked ? '' : t.consent); if (!F.consent.checked) errs.push(F.consent);
-      return errs;
-    }
-    // Quita el error del campo en cuanto se corrige
-    [F.name, F.email, F.message].forEach(function (inp) {
-      inp.addEventListener('input', function () { if (inp.getAttribute('aria-invalid') === 'true' && inp.value.trim()) setErr(inp, ''); });
-    });
-    F.email.addEventListener('blur', function () {
-      var v = F.email.value.trim();
-      if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) setErr(F.email, T[lang()].errEmail);
-    });
-    F.consent.addEventListener('change', function () { if (F.consent.checked) setErr(F.consent, ''); });
-    F.message.addEventListener('input', function () {
-      var left = 5000 - F.message.value.length;
-      counter.hidden = left > 500;
-      counter.textContent = left + T[lang()].chars;
-    });
-
-    function mailtoLink(t, d, topicLabel) {
-      var body = d.name + (d.company ? ' (' + d.company + ')' : '') + '\n' + d.email + (topicLabel ? '\n' + topicLabel : '') + '\n\n' + d.message;
-      var a = document.createElement('a');
-      a.href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(t.subject + (topicLabel ? ': ' + topicLabel : '')) + '&body=' + encodeURIComponent(body);
-      a.textContent = t.failMail + ' (' + CONFIG.email + ')';
-      return a;
-    }
-
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var t = T[lang()];
-      var fd = new FormData(form);
-
-      // Honeypot: si viene relleno, no hacer nada (silenciosamente)
-      if (fd.get('_gotcha')) return;
-
-      var errs = validate(t);
-      if (errs.length) {
-        setStatus('err', t.fix);
-        errs[0].focus();
-        return;
-      }
-
-      var opt = select.selectedOptions[0];
-      var d = {
-        name: F.name.value.trim(),
-        email: F.email.value.trim(),
-        company: (fd.get('company') || '').trim(),
-        topic: opt ? opt.getAttribute('value') : '',
-        message: F.message.value.trim()
-      };
-      var topicLabel = opt && opt.value ? opt.textContent : '';
-
-      if (!CONFIG.formEndpoint) {
-        window.location.href = mailtoLink(t, d, topicLabel).href;
-        setStatus('info', t.mailOpen);
-        return;
-      }
-
-      setStatus('info', t.sending);
-      submitBtn.disabled = true;
-
-      var payload = {
-        name: d.name, email: d.email, company: d.company, topic: d.topic, message: d.message,
-        consent: true, _gotcha: fd.get('_gotcha') || '', _timestamp: formLoadTime
-      };
-      // Si el formulario se rellena muy rápido (autocompletado), esperamos lo justo para no chocar con el antispam
-      var wait = Math.max(0, 3200 - (Date.now() - formLoadTime));
-
-      setTimeout(function () {
-        fetch(CONFIG.formEndpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        })
-        .then(function (r) {
-          return r.json().catch(function () { return {}; }).then(function (data) {
-            if (!r.ok || !data.ok) throw new Error(data.error || ('HTTP ' + r.status));
-            return data;
-          });
-        })
-        .then(function () {
-          form.reset();
-          setLang(lang());
-          counter.hidden = true;
-          setStatus('ok', t.ok);
-          formLoadTime = Date.now();
-        })
-        .catch(function () {
-          var p = document.createElement('span');
-          p.appendChild(document.createElement('br'));
-          p.appendChild(mailtoLink(t, d, topicLabel));
-          setStatus('err', t.fail, p);
-        })
-        .finally(function () { submitBtn.disabled = false; });
-      }, wait);
-    });
-  })();
-
-</script>
-
+<script src="js/home.js"></script>
 </body>
 </html>
