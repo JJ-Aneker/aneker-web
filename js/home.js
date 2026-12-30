@@ -176,3 +176,86 @@ var CONFIG = {
   document.addEventListener('ak:lang', syncLang);
   syncLang();
 })();
+
+
+/* Hero: la gráfica sigue viva mientras la página está abierta
+   (onda suave continua + las barras reaccionan al ratón o al dedo). */
+(function () {
+  var bars = document.querySelector('.hero .bars');
+  var chart = bars && bars.closest('.hero'); // zona que escucha al ratón: todo el hero
+  if (!bars || !chart || !window.requestAnimationFrame) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var items = [].slice.call(bars.children), n = items.length;
+  var base = items.map(function (el) { return parseFloat(el.style.getPropertyValue('--h')) || 1; });
+  var target = null, pos = null, raf = 0, ready = false, onScreen = true;
+
+  function reset() {
+    items.forEach(function (el) { el.style.transform = ''; el.classList.remove('hot'); });
+  }
+  function frame(t) {
+    raf = 0;
+    if (!ready || calm.matches || !onScreen || document.hidden) return;
+    // el puntero se mueve con suavidad hacia donde está el ratón
+    if (target === null) pos = null;
+    else pos = pos === null ? target : pos + (target - pos) * 0.18;
+    var hot = pos === null ? -1 : Math.round(pos);
+    for (var i = 0; i < n; i++) {
+      var w = Math.sin(t / 850 - i * 0.24) * 0.5 + 0.5;           // onda 0..1
+      var h = base[i] * (0.95 + 0.1 * w) + 1.6 * w;                 // respiración
+      if (pos !== null) { var d = i - pos; h += 24 * Math.exp(-d * d / 20); } // colina bajo el ratón
+      if (h > 100) h = 100;
+      items[i].style.transform = 'scaleY(' + (h / base[i]).toFixed(3) + ')';
+      if ((i === hot) !== items[i].classList.contains('hot')) items[i].classList.toggle('hot');
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && ready && !calm.matches) raf = requestAnimationFrame(frame); }
+  function point(e) {
+    var r = bars.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width;
+    target = x < 0 || x > 1 ? null : x * (n - 1);
+    kick();
+  }
+  chart.addEventListener('pointermove', point);
+  chart.addEventListener('pointerdown', point);
+  chart.addEventListener('pointerleave', function () { target = null; });
+  document.addEventListener('visibilitychange', kick);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; kick(); }).observe(bars);
+  }
+  var onCalm = function () { if (calm.matches) reset(); else kick(); };
+  if (calm.addEventListener) calm.addEventListener('change', onCalm); else if (calm.addListener) calm.addListener(onCalm);
+  // empieza cuando termina el crecimiento inicial de las barras
+  setTimeout(function () { bars.classList.add('live'); ready = true; kick(); }, calm.matches ? 0 : 3300);
+})();
+
+
+/* Carrusel de ejemplos (Mebuki / Nagare): pestañas, deslizar con el dedo
+   y paso automático cada 8 s, que se para al pasar el ratón o al tocarlo. */
+(function () {
+  var track = document.getElementById('demoTrack');
+  if (!track) return;
+  var slides = [].slice.call(track.querySelectorAll('.slide'));
+  var tabs = [].slice.call(document.querySelectorAll('.demo-tab'));
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cur = 0, timer = 0, held = false;
+  function mark(i) { cur = i; tabs.forEach(function (t, k) { t.setAttribute('aria-pressed', k === i ? 'true' : 'false'); }); }
+  function go(i) { i = (i + slides.length) % slides.length; track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' }); mark(i); }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { held = true; stop(); go(+t.getAttribute('data-go')); }); });
+  track.addEventListener('scroll', function () {
+    var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    if (i !== cur && slides[i]) mark(i);
+  }, { passive: true });
+  track.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  function stop() { clearInterval(timer); timer = 0; }
+  function start() { if (!timer && !held && !calm.matches && !document.hidden) timer = setInterval(function () { go(cur + 1); }, 8000); }
+  var box = track.closest('.demo');
+  box.addEventListener('pointerenter', stop); box.addEventListener('pointerleave', start);
+  box.addEventListener('focusin', stop); box.addEventListener('focusout', start);
+  track.addEventListener('touchstart', function () { held = true; stop(); }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  start();
+})();
